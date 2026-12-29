@@ -116,7 +116,7 @@
           <!-- History Button -->
           <button id="btnHistory" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors">
             <i data-lucide="history" class="w-4 h-4 text-indigo-500 dark:text-indigo-400"></i>
-            <span>History <span id="historyCountBadge" class="ml-0.5 px-1.5 py-0.2 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold">(0/5)</span></span>
+            <span>History <span id="historyCountBadge" class="ml-0.5 px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold">(0/5)</span></span>
           </button>
 
           <!-- Upload Database Button -->
@@ -193,17 +193,24 @@
 
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Regions</span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Countries</span>
             <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
               <i data-lucide="globe" class="w-4 h-4"></i>
             </div>
           </div>
-          <div id="nodesKpiRegions" class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">0</div>
+          <div id="nodesKpiCountries" class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">0</div>
           <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Global footprint</div>
         </div>
       </section>
 
-      <!-- Search & Filters -->
+      <!-- Search & Filters (3-Column Grid: Site, Device Type, Country) -->
+      <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="nodesSearch" type="text" placeholder="Search Caption, IP Address, Node ID, Site, AppName, City, Country, TaskUs Site..." class="w-full pl-10 pr-10 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500" />
+            <button id="nodesClearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+      <!-- Search & Filters (2-Column Grid: Site, Device Type) -->
       <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row gap-3">
           <div class="relative flex-1">
@@ -225,29 +232,17 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label for="nodesFilterRegion" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Region</label>
-            <select id="nodesFilterRegion" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-              <option value="">All Regions</option>
+            <label for="nodesFilterSite" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Site</label>
+            <select id="nodesFilterSite" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+              <option value="">All Sites</option>
             </select>
           </div>
           <div>
             <label for="nodesFilterDeviceType" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Device Type</label>
             <select id="nodesFilterDeviceType" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
               <option value="">All Device Types</option>
-            </select>
-          </div>
-          <div>
-            <label for="nodesFilterManagedBy" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Managed By</label>
-            <select id="nodesFilterManagedBy" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-              <option value="">All Teams</option>
-            </select>
-          </div>
-          <div>
-            <label for="nodesFilterSite" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Site</label>
-            <select id="nodesFilterSite" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-              <option value="">All Sites</option>
             </select>
           </div>
         </div>
@@ -272,13 +267,10 @@
                   <div class="inline-flex items-center gap-1">Device Type <span class="sort-indicator opacity-40">↕</span></div>
                 </th>
                 <th data-page="nodes" data-sort="AppName" class="sortable px-4 py-3.5 cursor-pointer hover:text-slate-800 dark:hover:text-slate-200 select-none whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1">AppName <span class="sort-indicator opacity-40">↕</span></div>
+                  <div class="inline-flex items-center gap-1">App Name <span class="sort-indicator opacity-40">↕</span></div>
                 </th>
-                <th data-page="nodes" data-sort="ManagedBy" class="sortable px-4 py-3.5 cursor-pointer hover:text-slate-800 dark:hover:text-slate-200 select-none whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1">ManagedBy <span class="sort-indicator opacity-40">↕</span></div>
-                </th>
-                <th data-page="nodes" data-sort="Region" class="sortable px-4 py-3.5 cursor-pointer hover:text-slate-800 dark:hover:text-slate-200 select-none whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1">Region <span class="sort-indicator opacity-40">↕</span></div>
+                <th data-page="nodes" data-sort="Country" class="sortable px-4 py-3.5 cursor-pointer hover:text-slate-800 dark:hover:text-slate-200 select-none whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1">City / Country <span class="sort-indicator opacity-40">↕</span></div>
                 </th>
                 <th data-page="nodes" data-sort="Node ID" class="sortable px-4 py-3.5 cursor-pointer hover:text-slate-800 dark:hover:text-slate-200 select-none whitespace-nowrap">
                   <div class="inline-flex items-center gap-1">Node ID <span class="sort-indicator opacity-40">↕</span></div>
@@ -370,7 +362,7 @@
         </div>
       </section>
 
-      <!-- Smart Search & Filters -->
+      <!-- Smart Search & Filters (3-Column Grid: Site, Role, Model) -->
       <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row gap-3">
           <div class="relative flex-1">
@@ -392,17 +384,11 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label for="switchesFilterSite" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Site</label>
             <select id="switchesFilterSite" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
               <option value="">All Sites</option>
-            </select>
-          </div>
-          <div>
-            <label for="switchesFilterType" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Switch / Router Type</label>
-            <select id="switchesFilterType" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
-              <option value="">All Switch Types</option>
             </select>
           </div>
           <div>
@@ -696,57 +682,62 @@
       const IDB_STORE = 'pageDatasets';
       const LS_FALLBACK_PREFIX = 'noc_explorer_v2_';
 
+      // SW Nodes schema (ManagedBy and Region intentionally omitted)
       const NODES_COLUMNS = [
-        'Site', 'Caption', 'IP Address', 'AppName', 'AppOwner', 'ManagedBy',
-        'Device_Type', 'City', 'Country', 'Region', 'RegionSIteCode',
+        'Site', 'Caption', 'IP Address', 'AppName', 'AppOwner',
+        'Device_Type', 'City', 'Country',
         'Switch_Router_Type', 'TaskUs_Site', 'Node ID'
       ];
+      const NODES_OMITTED_FIELDS = new Set(['managedby', 'managed by', 'region', 'regionsitecode']);
 
+      // Switch MAC & Serial schema (Switch_Router_Type intentionally omitted)
       const SWITCHES_COLUMNS = [
-        'Site', 'Caption', 'IP Address', 'Switch_Router_Type', 'Member Count',
+        'Site', 'Caption', 'IP Address', 'Member Count',
         'Switch Number', 'Role', 'Serial Number', 'Mac Address', 'Model', 'Machine Type'
       ];
+      const SWITCHES_OMITTED_FIELDS = new Set(['switch_router_type', 'switch / router type', 'switch/router type']);
 
-      // 12 Starter Records for SW Nodes (Report_SW_Nodes.xlsx)
-      const STARTER_NODES = [
-        { Site: 'LAX', Caption: 'USLAXWP02ORN01', 'IP Address': '10.200.192.241', AppName: 'Solarwinds', AppOwner: 'NOC', ManagedBy: 'Systems', Device_Type: 'Server', City: 'Los Angeles', Country: 'United States', Region: 'NAMEULA', RegionSIteCode: 'United States LAX', Switch_Router_Type: 'Server', TaskUs_Site: 'Los Angeles Data Center', 'Node ID': '1' },
-        { Site: 'OAS', Caption: 'MXOASWP02ADC01', 'IP Address': '10.96.192.50', AppName: 'Active Directory Controller', AppOwner: 'Systems', ManagedBy: 'Systems', Device_Type: 'Server', City: 'Tijuana', Country: 'Mexico', Region: 'NAMEULA', RegionSIteCode: 'Mexico OAS', Switch_Router_Type: 'Server', TaskUs_Site: 'Oasis', 'Node ID': '134' },
-        { Site: 'NBF', Caption: 'US-NBF-COR0101', 'IP Address': '10.62.250.254', AppName: 'Core Switch', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Switch', City: 'New Braunfels', Country: 'United States', Region: 'NAMEULA', RegionSIteCode: 'United States NBF', Switch_Router_Type: 'Core Switch', TaskUs_Site: 'Galaxis', 'Node ID': '31' },
-        { Site: 'CHR', Caption: 'PH-CHR-CAS0502', 'IP Address': '10.14.60.32', AppName: 'Access Switch', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Switch', City: 'Quezon City', Country: 'Philippines', Region: 'SEA', RegionSIteCode: 'Philippines CHR', Switch_Router_Type: 'Access Switch', TaskUs_Site: 'Chateau Ridiculous', 'Node ID': '82' },
-        { Site: 'CHR', Caption: 'PH-CHR-CER0701', 'IP Address': '10.14.62.97', AppName: 'Router', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Router', City: 'Quezon City', Country: 'Philippines', Region: 'SEA', RegionSIteCode: 'Philippines CHR', Switch_Router_Type: 'Router', TaskUs_Site: 'Chateau Ridiculous', 'Node ID': '93' },
-        { Site: 'CHR', Caption: 'PH-CHR-CER0702', 'IP Address': '10.14.62.99', AppName: 'Router', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Router', City: 'Quezon City', Country: 'Philippines', Region: 'SEA', RegionSIteCode: 'Philippines CHR', Switch_Router_Type: 'Router', TaskUs_Site: 'Chateau Ridiculous', 'Node ID': '101' },
-        { Site: 'LAS', Caption: 'US-LAS-PFW01', 'IP Address': '10.202.250.252', AppName: 'Firewall', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Firewall', City: 'Las Vegas', Country: 'United States', Region: 'NAMEULA', RegionSIteCode: 'United States LAS', Switch_Router_Type: 'INTERNET', TaskUs_Site: 'Las Vegas Data Center', 'Node ID': '253' },
-        { Site: 'LAS', Caption: 'US-LAS-PFW02', 'IP Address': '10.202.250.253', AppName: 'Firewall', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Firewall', City: 'Las Vegas', Country: 'United States', Region: 'NAMEULA', RegionSIteCode: 'United States LAS', Switch_Router_Type: 'INTERNET', TaskUs_Site: 'Las Vegas Data Center', 'Node ID': '254' },
-        { Site: 'TWN', Caption: 'TWN-AI-MAP0508', 'IP Address': '10.60.250.217', AppName: 'Access Point', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Access Point', City: 'Taipei', Country: 'Taiwan', Region: 'SEA', RegionSIteCode: 'Taiwan AI', Switch_Router_Type: 'Access Point', TaskUs_Site: 'Adventure Inteligence', 'Node ID': '1369' },
-        { Site: 'TWN', Caption: 'TWN-AI-MAP0512', 'IP Address': '10.60.250.221', AppName: 'Access Point', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'Access Point', City: 'Taipei', Country: 'Taiwan', Region: 'SEA', RegionSIteCode: 'Taiwan AI', Switch_Router_Type: 'Access Point', TaskUs_Site: 'Adventure Inteligence', 'Node ID': '1370' },
-        { Site: 'TWN', Caption: 'TWNOCS0101', 'IP Address': '10.60.252.2', AppName: 'OpenGear', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'OpenGear', City: 'Taipei', Country: 'Taiwan', Region: 'SEA', RegionSIteCode: 'Taiwan AI', Switch_Router_Type: 'Outband Interface', TaskUs_Site: 'Adventure Inteligence', 'Node ID': '1075' },
-        { Site: 'BHL', Caption: 'PH-LPG-OOB0101', 'IP Address': '10.31.252.2', AppName: 'OpenGear', AppOwner: 'Infra', ManagedBy: 'Infra', Device_Type: 'OpenGear', City: 'Bohol', Country: 'Philippines', Region: 'SEA', RegionSIteCode: 'Philippines BHL', Switch_Router_Type: 'Outband Interface', TaskUs_Site: 'Lizzys Playground', 'Node ID': '1076' }
+      // 12 Pre-loaded SW Nodes Starter Records
+      const DEFAULT_NODES_DATA = [
+        { Site: 'LAX', Caption: 'USLAXWP02ORN01', 'IP Address': '10.10.20.11', AppName: 'SolarWinds Orion', AppOwner: 'NOC Engineering', Device_Type: 'Server', City: 'Los Angeles', Country: 'United States', Switch_Router_Type: 'N/A', TaskUs_Site: 'LAX-HQ', 'Node ID': '1001' },
+        { Site: 'OAS', Caption: 'MXOASWP02ADC01', 'IP Address': '10.20.14.10', AppName: 'Active Directory', AppOwner: 'IT Infra', Device_Type: 'Server', City: 'Tijuana', Country: 'Mexico', Switch_Router_Type: 'N/A', TaskUs_Site: 'MX-OAS', 'Node ID': '1042' },
+        { Site: 'NBF', Caption: 'US-NBF-COR0101', 'IP Address': '10.30.1.1', AppName: 'Core Network', AppOwner: 'Network Ops', Device_Type: 'Core Switch', City: 'New Braunfels', Country: 'United States', Switch_Router_Type: 'Core', TaskUs_Site: 'US-NBF', 'Node ID': '1105' },
+        { Site: 'CHR', Caption: 'PH-CHR-CAS0502', 'IP Address': '10.50.105.2', AppName: 'Access Switching', AppOwner: 'Network Ops', Device_Type: 'Switch', City: 'Clark', Country: 'Philippines', Switch_Router_Type: 'Access', TaskUs_Site: 'PH-CHR', 'Node ID': '2014' },
+        { Site: 'CHR', Caption: 'PH-CHR-CER0701', 'IP Address': '10.50.7.1', AppName: 'WAN Edge', AppOwner: 'Network Ops', Device_Type: 'Router', City: 'Clark', Country: 'Philippines', Switch_Router_Type: 'Edge Router', TaskUs_Site: 'PH-CHR', 'Node ID': '2019' },
+        { Site: 'CHR', Caption: 'PH-CHR-CER0702', 'IP Address': '10.50.7.2', AppName: 'WAN Edge', AppOwner: 'Network Ops', Device_Type: 'Router', City: 'Clark', Country: 'Philippines', Switch_Router_Type: 'Edge Router', TaskUs_Site: 'PH-CHR', 'Node ID': '2020' },
+        { Site: 'LAS', Caption: 'US-LAS-PFW01', 'IP Address': '10.12.0.1', AppName: 'Perimeter Security', AppOwner: 'SecOps', Device_Type: 'Firewall', City: 'Las Vegas', Country: 'United States', Switch_Router_Type: 'Firewall', TaskUs_Site: 'US-LAS', 'Node ID': '3001' },
+        { Site: 'LAS', Caption: 'US-LAS-PFW02', 'IP Address': '10.12.0.2', AppName: 'Perimeter Security', AppOwner: 'SecOps', Device_Type: 'Firewall', City: 'Las Vegas', Country: 'United States', Switch_Router_Type: 'Firewall', TaskUs_Site: 'US-LAS', 'Node ID': '3002' },
+        { Site: 'TWN', Caption: 'TWN-AI-MAP0508', 'IP Address': '10.88.5.8', AppName: 'Wireless LAN', AppOwner: 'Network Ops', Device_Type: 'Access Point', City: 'Taipei', Country: 'Taiwan', Switch_Router_Type: 'Wireless', TaskUs_Site: 'TW-TWN', 'Node ID': '4108' },
+        { Site: 'TWN', Caption: 'TWN-AI-MAP0512', 'IP Address': '10.88.5.12', AppName: 'Wireless LAN', AppOwner: 'Network Ops', Device_Type: 'Access Point', City: 'Taipei', Country: 'Taiwan', Switch_Router_Type: 'Wireless', TaskUs_Site: 'TW-TWN', 'Node ID': '4112' },
+        { Site: 'TWN', Caption: 'TWNOCS0101', 'IP Address': '10.88.1.10', AppName: 'Monitoring', AppOwner: 'NOC Engineering', Device_Type: 'Server', City: 'Taipei', Country: 'Taiwan', Switch_Router_Type: 'N/A', TaskUs_Site: 'TW-TWN', 'Node ID': '4150' },
+        { Site: 'BHL', Caption: 'PH-LPG-OOB0101', 'IP Address': '10.55.99.1', AppName: 'Out-of-Band Mgmt', AppOwner: 'Network Ops', Device_Type: 'Console Server', City: 'Tagbilaran', Country: 'Philippines', Switch_Router_Type: 'OOB', TaskUs_Site: 'PH-BHL', 'Node ID': '5001' }
       ];
 
-      // 12 Starter Records for Switch MAC & Serial (Report_Switches_Mac_Address.xlsx)
-      const STARTER_SWITCHES = [
-        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.98.250.51', Switch_Router_Type: 'Access Switch', 'Member Count': '5', 'Switch Number': '1', Role: 'Master', 'Serial Number': 'FVH2804L13K', 'Mac Address': 'A0BC6F4B2C80', Model: 'C9300L-48P-4X', 'Machine Type': 'C9300L' },
-        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.98.250.51', Switch_Router_Type: 'Access Switch', 'Member Count': '5', 'Switch Number': '2', Role: 'Standby', 'Serial Number': 'FVH2804L0JE', 'Mac Address': 'A0BC6F3B2900', Model: 'C9300L-48P-4X', 'Machine Type': 'C9300L' },
-        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.98.250.51', Switch_Router_Type: 'Access Switch', 'Member Count': '5', 'Switch Number': '3', Role: 'Member', 'Serial Number': 'FVH2804L0K7', 'Mac Address': 'A0BC6F3B1D80', Model: 'C9300L-48P-4X', 'Machine Type': 'C9300L' },
-        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.98.250.51', Switch_Router_Type: 'Access Switch', 'Member Count': '5', 'Switch Number': '4', Role: 'Member', 'Serial Number': 'FVH2804L0K3', 'Mac Address': 'A0BC6F3B1400', Model: 'C9300L-48P-4X', 'Machine Type': 'C9300L' },
-        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.98.250.51', Switch_Router_Type: 'Access Switch', 'Member Count': '5', 'Switch Number': '5', Role: 'Member', 'Serial Number': 'FVH2804L138', 'Mac Address': '9433D8BD7400', Model: 'C9300L-48P-4X', 'Machine Type': 'C9300L' },
-        { Site: 'BCN', Caption: 'PH-FEX-ACC0204', 'IP Address': '10.28.250.24', Switch_Router_Type: 'Access Switch', 'Member Count': '4', 'Switch Number': '1', Role: 'Member', 'Serial Number': 'FVH2937LBUZ', 'Mac Address': '68D972FDF900', Model: 'C9300L-48P-4X', 'Machine Type': 'C9300L' },
-        { Site: 'BCN', Caption: 'PH-FEX-CAS0206', 'IP Address': '10.28.250.26', Switch_Router_Type: 'Access Switch', 'Member Count': '', 'Switch Number': '', Role: '', 'Serial Number': '', 'Mac Address': '', Model: '', 'Machine Type': 'Unknown' },
-        { Site: 'BCN', Caption: 'PH-FEX-COR0301', 'IP Address': '10.28.250.254', Switch_Router_Type: 'Core Switch', 'Member Count': '2', 'Switch Number': '1', Role: 'Master', 'Serial Number': 'FOC2629YSEG', 'Mac Address': '88FC5D9DA700', Model: 'C9500-40X', 'Machine Type': 'Cisco C9500-40X' },
-        { Site: 'BDH', Caption: 'PH-BDH-MGT0301', 'IP Address': '10.216.250.254', Switch_Router_Type: 'Management Switch', 'Member Count': '2', 'Switch Number': '1', Role: 'Master', 'Serial Number': 'JAE263129TT', 'Mac Address': '04A741246F00', Model: 'C9200L-24T-4X', 'Machine Type': 'Cisco C9200L' },
-        { Site: 'BEE', Caption: 'UK-BEE-COR0501', 'IP Address': '10.89.250.1', Switch_Router_Type: 'Core Switch', 'Member Count': '2', 'Switch Number': '1', Role: 'Master', 'Serial Number': 'FIC301202AB', 'Mac Address': 'D862CA04B180', Model: 'C9500-48Y4C', 'Machine Type': 'Catalyst 9500-48Y4C' },
-        { Site: 'CHR', Caption: 'PH-CHR-CDS0501', 'IP Address': '10.14.60.39', Switch_Router_Type: 'Distribution Switch', 'Member Count': '2', 'Switch Number': '1', Role: 'Master', 'Serial Number': 'FOC2630YTJN', 'Mac Address': '448816C41480', Model: 'C9500-16X', 'Machine Type': 'Cisco C9500-40X' },
-        { Site: 'CHR', Caption: 'PH-CHR-CSF0501', 'IP Address': '10.14.60.116', Switch_Router_Type: 'Server Farm Switch', 'Member Count': '2', 'Switch Number': '1', Role: 'Master', 'Serial Number': 'FOC1911X0C0', 'Mac Address': '40A6E8B88880', Model: 'WS-C3850-24T-E', 'Machine Type': 'Cisco Catalyst 38xx stack' }
+      // 12 Pre-loaded Switch MAC & Serial Starter Records (5-member ARN stack + BCN, BDH, BEE, CHR)
+      const DEFAULT_SWITCHES_DATA = [
+        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.71.3.1', 'Member Count': '5', 'Switch Number': '1', Role: 'Active', 'Serial Number': 'FCW2314A0B1', 'Mac Address': 'A0:BC:6F:4B:2C:80', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.71.3.1', 'Member Count': '5', 'Switch Number': '2', Role: 'Standby', 'Serial Number': 'FCW2314A0B2', 'Mac Address': 'A0:BC:6F:4B:2D:00', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.71.3.1', 'Member Count': '5', 'Switch Number': '3', Role: 'Member', 'Serial Number': 'FCW2314A0B3', 'Mac Address': 'A0:BC:6F:4B:2E:40', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.71.3.1', 'Member Count': '5', 'Switch Number': '4', Role: 'Member', 'Serial Number': 'FCW2314A0B4', 'Mac Address': 'A0:BC:6F:4B:2F:80', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'ARN', Caption: 'CO-ARN-CAS0301', 'IP Address': '10.71.3.1', 'Member Count': '5', 'Switch Number': '5', Role: 'Member', 'Serial Number': 'FCW2314A0B5', 'Mac Address': 'A0:BC:6F:4B:30:C0', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'BCN', Caption: 'ES-BCN-CAS0101', 'IP Address': '10.62.1.11', 'Member Count': '2', 'Switch Number': '1', Role: 'Active', 'Serial Number': 'FDO2411X09A', 'Mac Address': '70:69:5A:11:44:00', Model: 'C9200L-48P-4X', 'Machine Type': 'Cisco Catalyst 9200L' },
+        { Site: 'BCN', Caption: 'ES-BCN-CAS0101', 'IP Address': '10.62.1.11', 'Member Count': '2', 'Switch Number': '2', Role: 'Standby', 'Serial Number': 'FDO2411X09B', 'Mac Address': '70:69:5A:11:44:80', Model: 'C9200L-48P-4X', 'Machine Type': 'Cisco Catalyst 9200L' },
+        { Site: 'BDH', Caption: 'IN-BDH-CAS0201', 'IP Address': '10.82.2.21', 'Member Count': '1', 'Switch Number': '1', Role: 'Active', 'Serial Number': 'FOC2340L12C', 'Mac Address': 'D4:AD:71:88:9A:00', Model: 'WS-C2960X-48FPD-L', 'Machine Type': 'Cisco Catalyst 2960X' },
+        { Site: 'BEE', Caption: 'US-BEE-CAS0102', 'IP Address': '10.31.1.12', 'Member Count': '2', 'Switch Number': '1', Role: 'Active', 'Serial Number': 'FCW2250G08M', 'Mac Address': '00:A3:8E:55:10:00', Model: 'C9300-48U', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'BEE', Caption: 'US-BEE-CAS0102', 'IP Address': '10.31.1.12', 'Member Count': '2', 'Switch Number': '2', Role: 'Standby', 'Serial Number': 'FCW2250G08N', 'Mac Address': '00:A3:8E:55:10:80', Model: 'C9300-48U', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'CHR', Caption: 'PH-CHR-CAS0502', 'IP Address': '10.50.105.2', 'Member Count': '2', 'Switch Number': '1', Role: 'Active', 'Serial Number': 'FCW2401B19K', 'Mac Address': '38:20:56:9C:11:00', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' },
+        { Site: 'CHR', Caption: 'PH-CHR-CAS0502', 'IP Address': '10.50.105.2', 'Member Count': '2', 'Switch Number': '2', Role: 'Standby', 'Serial Number': 'FCW2401B19L', 'Mac Address': '38:20:56:9C:11:80', Model: 'C9300-48P', 'Machine Type': 'Cisco Catalyst 9300' }
       ];
 
       // =========================================================================
-      // 2. UNIFIED APPLICATION STATE (INDEPENDENT PER PAGE)
+      // 2. APPLICATION STATE
       // =========================================================================
       const state = {
         activePage: 'nodes', // 'nodes' | 'switches'
         storageEngine: 'IndexedDB',
         pendingAuthAction: null,
-        drawerContext: null, // { page, record }
+        drawerContext: null,
+        isSyncing: false,
         pages: {
           nodes: {
             label: 'SW Nodes',
@@ -759,7 +750,7 @@
             activeId: null,
             activeMeta: { fileName: 'Starter Sample (Report_SW_Nodes.xlsx)', uploadedAt: null, isStarter: true, source: 'demo' },
             search: '',
-            filters: { Region: '', Device_Type: '', ManagedBy: '', Site: '' },
+            filters: { Site: '', Device_Type: '' },
             sort: { column: 'Site', direction: 'asc' },
             pagination: { page: 1, pageSize: 50 }
           },
@@ -774,7 +765,7 @@
             activeId: null,
             activeMeta: { fileName: 'Starter Sample (Report_Switches_Mac_Address.xlsx)', uploadedAt: null, isStarter: true, source: 'demo' },
             search: '',
-            filters: { Site: '', Switch_Router_Type: '', Role: '', Model: '' },
+            filters: { Site: '', Role: '', Model: '' },
             sort: { column: 'Site', direction: 'asc' },
             pagination: { page: 1, pageSize: 50 }
           }
@@ -782,206 +773,11 @@
       };
 
       // =========================================================================
-      // 3. PERSISTENT STORAGE (IndexedDB with localStorage Fallback)
-      // =========================================================================
-      const Storage = {
-        db: null,
-
-        async init() {
-          if (!('indexedDB' in window)) {
-            state.storageEngine = 'localStorage';
-            return;
-          }
-          try {
-            this.db = await new Promise((resolve, reject) => {
-              const req = indexedDB.open(IDB_NAME, IDB_VERSION);
-              req.onupgradeneeded = (e) => {
-                const db = e.target.result;
-                if (!db.objectStoreNames.contains(IDB_STORE)) {
-                  db.createObjectStore(IDB_STORE, { keyPath: 'pageKey' });
-                }
-              };
-              req.onsuccess = () => resolve(req.result);
-              req.onerror = () => reject(req.error);
-            });
-            state.storageEngine = 'IndexedDB';
-          } catch (err) {
-            console.warn('IndexedDB unavailable, falling back to localStorage:', err);
-            this.db = null;
-            state.storageEngine = 'localStorage';
-          }
-        },
-
-        async savePage(pageKey, history, activeId) {
-          const payload = { history, activeId };
-          if (this.db) {
-            try {
-              await new Promise((resolve, reject) => {
-                const tx = this.db.transaction(IDB_STORE, 'readwrite');
-                tx.objectStore(IDB_STORE).put({ pageKey, value: payload });
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-              });
-              return;
-            } catch (err) {
-              console.warn('IndexedDB write failed, trying localStorage:', err);
-            }
-          }
-          try {
-            localStorage.setItem(LS_FALLBACK_PREFIX + pageKey, JSON.stringify(payload));
-          } catch (err) {
-            showToast('Warning: Browser storage is full. Data is active in memory only.', 'error');
-          }
-        },
-
-        async loadPage(pageKey) {
-          if (this.db) {
-            try {
-              const record = await new Promise((resolve, reject) => {
-                const tx = this.db.transaction(IDB_STORE, 'readonly');
-                const req = tx.objectStore(IDB_STORE).get(pageKey);
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-              });
-              if (record && record.value) return record.value;
-            } catch (err) {
-              console.warn('IndexedDB read failed:', err);
-            }
-          }
-          try {
-            const raw = localStorage.getItem(LS_FALLBACK_PREFIX + pageKey);
-            if (raw) return JSON.parse(raw);
-          } catch (err) {
-            console.warn('localStorage read failed:', err);
-          }
-          return null;
-        }
-      };
-
-      // =========================================================================
-      // 4. SMART EXCEL / CSV PARSER (SheetJS)
-      // =========================================================================
-      function cleanCellValue(val, isNumericField = false) {
-        if (val === undefined || val === null) return '';
-        let str = String(val).trim();
-        if (isNumericField && /^\d+\.0+$/.test(str)) {
-          str = str.replace(/\.0+$/, '');
-        }
-        return str;
-      }
-
-      function parseWorkbookForPage(arrayBuffer, fileName, pageKey) {
-        const workbook = XLSX.read(arrayBuffer, { type: 'array' });
-        const firstSheetName = workbook.SheetNames[0];
-        if (!firstSheetName) throw new Error('The uploaded file contains no worksheets.');
-
-        const worksheet = workbook.Sheets[firstSheetName];
-        const rawRows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
-        if (!rawRows || rawRows.length === 0) throw new Error('The worksheet is empty.');
-
-        const isNodes = pageKey === 'nodes';
-        const targetHeaders = isNodes
-          ? ['caption', 'ip address', 'site', 'node id', 'device_type', 'appname']
-          : ['serial number', 'mac address', 'caption', 'ip address', 'site', 'model'];
-
-        // Scan first 15 rows to locate the true header row
-        let headerRowIdx = -1;
-        let bestScore = 0;
-        const scanLimit = Math.min(15, rawRows.length);
-
-        for (let r = 0; r < scanLimit; r++) {
-          const row = rawRows[r];
-          if (!Array.isArray(row)) continue;
-          let score = 0;
-          for (const cell of row) {
-            const norm = String(cell || '').trim().toLowerCase();
-            if (targetHeaders.includes(norm)) score++;
-          }
-          if (score > bestScore) {
-            bestScore = score;
-            headerRowIdx = r;
-          }
-        }
-
-        if (headerRowIdx === -1 || bestScore < 2) {
-          headerRowIdx = rawRows.findIndex(r => Array.isArray(r) && r.some(c => String(c || '').trim() !== ''));
-          if (headerRowIdx === -1) throw new Error('Could not detect a valid header row.');
-        }
-
-        const rawHeaders = rawRows[headerRowIdx].map(h => String(h || '').trim());
-        const expectedCols = isNodes ? NODES_COLUMNS : SWITCHES_COLUMNS;
-        const numericCols = new Set(['Node ID', 'Member Count', 'Switch Number']);
-
-        // Map headers & handle duplicate Caption columns
-        const columnMap = [];
-        const captionIndices = [];
-        const seenCounts = {};
-
-        rawHeaders.forEach((header, idx) => {
-          if (!header) return;
-          if (header.toLowerCase() === 'caption') {
-            captionIndices.push(idx);
-            if (captionIndices.length === 1) {
-              columnMap.push({ index: idx, name: 'Caption' });
-            }
-          } else {
-            // Normalize case to match expected schema if close match
-            const matchedExpected = expectedCols.find(ec => ec.toLowerCase() === header.toLowerCase());
-            let finalName = matchedExpected || header;
-            if (seenCounts[finalName]) {
-              seenCounts[finalName]++;
-              finalName = `${finalName}_${seenCounts[finalName]}`;
-            } else {
-              seenCounts[finalName] = 1;
-            }
-            columnMap.push({ index: idx, name: finalName });
-          }
-        });
-
-        const expectedSet = new Set(expectedCols);
-        const extraColumns = columnMap.map(c => c.name).filter(name => !expectedSet.has(name));
-
-        const parsedRows = [];
-        for (let r = headerRowIdx + 1; r < rawRows.length; r++) {
-          const row = rawRows[r];
-          if (!Array.isArray(row)) continue;
-          if (!row.some(cell => String(cell ?? '').trim() !== '')) continue;
-
-          const obj = {};
-          for (const col of expectedCols) obj[col] = '';
-
-          for (const col of columnMap) {
-            if (col.name === 'Caption') {
-              let merged = '';
-              for (const cIdx of captionIndices) {
-                const v = cleanCellValue(row[cIdx]);
-                if (v) { merged = v; break; }
-              }
-              obj['Caption'] = merged;
-            } else {
-              obj[col.name] = cleanCellValue(row[col.index], numericCols.has(col.name));
-            }
-          }
-          parsedRows.push(obj);
-        }
-
-        if (parsedRows.length === 0) throw new Error('No data rows were found beneath the header row.');
-
-        return {
-          id: `${pageKey}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          fileName,
-          uploadedAt: new Date().toISOString(),
-          rowCount: parsedRows.length,
-          extraColumns,
-          rows: parsedRows
-        };
-      }
-
-      // =========================================================================
-      // 5. UTILITY HELPERS & MAC ADDRESS FORMATTERS
+      // 3. UTILITY FUNCTIONS (HTML, MAC, CLIPBOARD, TOAST, BADGES)
       // =========================================================================
       function escapeHtml(str) {
-        return String(str ?? '')
+        if (str === null || str === undefined) return '';
+        return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -989,371 +785,489 @@
           .replace(/'/g, '&#39;');
       }
 
-      function formatDateTime(iso) {
-        if (!iso) return 'Starter Data';
-        try {
-          return new Date(iso).toLocaleString(undefined, {
-            year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-          });
-        } catch { return iso; }
-      }
-
-      function normalizeMac(str) {
-        return String(str || '').replace(/[^a-fA-F0-9]/g, '').toUpperCase();
+      function normalizeMac(mac) {
+        if (!mac) return '';
+        return String(mac).replace(/[^a-fA-F0-9]/g, '').toUpperCase();
       }
 
       function formatMacVariants(mac) {
-        const clean = normalizeMac(mac);
-        if (clean.length !== 12) return null;
+        const raw = normalizeMac(mac);
+        if (raw.length !== 12) {
+          return { raw: mac || '', colon: mac || '', hyphen: mac || '', dot: mac || '' };
+        }
+        const pairs = raw.match(/.{1,2}/g);
+        const quads = raw.toLowerCase().match(/.{1,4}/g);
         return {
-          raw: clean,
-          colon: clean.match(/.{2}/g).join(':'),
-          hyphen: clean.match(/.{2}/g).join('-'),
-          cisco: clean.toLowerCase().match(/.{4}/g).join('.')
+          raw: raw,
+          colon: pairs.join(':'),
+          hyphen: pairs.join('-'),
+          dot: quads.join('.')
         };
       }
 
-      function triggerCopyButtonFeedback(btnEl) {
-        if (!btnEl) return;
-        if (btnEl._copyTimer) clearTimeout(btnEl._copyTimer);
-        if (!btnEl.dataset.origHtml) {
-          btnEl.dataset.origHtml = btnEl.innerHTML;
-        }
-        const isPill = btnEl.hasAttribute('data-copy-pill');
-        if (isPill) {
-          const origLabel = btnEl.dataset.copyPillLabel || 'Copied';
-          btnEl.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i><span class="text-emerald-600 dark:text-emerald-400">Copied!</span>`;
-        } else {
-          btnEl.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>`;
-        }
-        btnEl.classList.add('!opacity-100');
-        lucide.createIcons({ nodes: [btnEl] });
-
-        btnEl._copyTimer = setTimeout(() => {
-          btnEl.innerHTML = btnEl.dataset.origHtml;
-          btnEl.classList.remove('!opacity-100');
-          lucide.createIcons({ nodes: [btnEl] });
-          btnEl._copyTimer = null;
-        }, 1500);
-      }
-
-      function fallbackCopyText(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
+      function formatDateTime(iso) {
+        if (!iso) return 'Built-in Sample';
         try {
-          ok = document.execCommand('copy');
-        } catch {
-          ok = false;
-        } finally {
-          document.body.removeChild(ta);
-        }
-        return ok;
-      }
-
-      async function copyToClipboard(text, label = 'Copied to clipboard', btnEl = null) {
-        if (!text) return;
-        let success = false;
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          try {
-            await navigator.clipboard.writeText(text);
-            success = true;
-          } catch {
-            success = fallbackCopyText(text);
-          }
-        } else {
-          success = fallbackCopyText(text);
-        }
-
-        if (success) {
-          triggerCopyButtonFeedback(btnEl);
-          showToast(label, 'success');
-        } else {
-          showToast('Failed to copy to clipboard', 'error');
-        }
-      }
-
-      function renderInlineCopyBtn(value, fieldLabel) {
-        if (!value) return '';
-        return `
-          <button
-            type="button"
-            data-inline-copy="${escapeHtml(value)}"
-            data-copy-label="${escapeHtml(fieldLabel)}"
-            title="Copy ${escapeHtml(fieldLabel)}"
-            aria-label="Copy ${escapeHtml(fieldLabel)}"
-            class="inline-flex items-center justify-center p-1 rounded-md text-slate-400 opacity-50 group-hover:opacity-100 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 transition-all shrink-0"
-          >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          </button>
-        `;
-      }
-
-      function bindInlineCopyButtons(container) {
-        container.querySelectorAll('[data-inline-copy]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const val = btn.getAttribute('data-inline-copy');
-            const lbl = btn.getAttribute('data-copy-label') || 'Value';
-            copyToClipboard(val, `Copied ${lbl}: ${val}`, btn);
+          const d = new Date(iso);
+          return d.toLocaleString(undefined, {
+            year: 'numeric', month: 'short', day: '2-digit',
+            hour: '2-digit', minute: '2-digit'
           });
-        });
+        } catch {
+          return iso;
+        }
       }
 
       function showToast(message, type = 'info') {
         const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        const styles = {
+        const colors = {
           success: 'bg-emerald-600 text-white border-emerald-500',
           error: 'bg-rose-600 text-white border-rose-500',
-          info: 'bg-slate-800 dark:bg-slate-700 text-white border-slate-700'
+          warning: 'bg-amber-600 text-white border-amber-500',
+          info: 'bg-slate-800 dark:bg-slate-700 text-white border-slate-600'
         };
-        const iconName = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-triangle' : 'info';
-        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium animate-fadeIn ${styles[type] || styles.info}`;
-        toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+        const icons = {
+          success: 'check-circle-2',
+          error: 'alert-triangle',
+          warning: 'alert-circle',
+          info: 'info'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium animate-fadeIn ${colors[type] || colors.info}`;
+        toast.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
         container.appendChild(toast);
         lucide.createIcons({ nodes: [toast] });
-
         setTimeout(() => {
           toast.style.opacity = '0';
           toast.style.transform = 'translateY(6px)';
           toast.style.transition = 'all 0.25s ease';
-          setTimeout(() => toast.remove(), 250);
+          setTimeout(() => toast.remove(), 260);
         }, 3200);
       }
 
-      function getDeviceBadgeClasses(dt) {
-        const v = (dt || '').toLowerCase();
-        if (v.includes('server')) return 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/25';
-        if (v.includes('switch')) return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25';
-        if (v.includes('router')) return 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25';
-        if (v.includes('firewall')) return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25';
-        if (v.includes('access point') || v === 'ap') return 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25';
-        if (v.includes('opengear')) return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25';
-        return 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/25';
+      async function copyToClipboard(text, label = 'Value', btnEl = null) {
+        if (!text) return;
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            copied = document.execCommand('copy');
+            ta.remove();
+          } catch {
+            copied = false;
+          }
+        }
+
+        if (copied) {
+          showToast(`Copied ${label}: ${text}`, 'success');
+          if (btnEl) {
+            const origHtml = btnEl.dataset.origHtml || btnEl.innerHTML;
+            btnEl.dataset.origHtml = origHtml;
+            btnEl.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>';
+            lucide.createIcons({ nodes: [btnEl] });
+            clearTimeout(btnEl._copyTimer);
+            btnEl._copyTimer = setTimeout(() => {
+              btnEl.innerHTML = origHtml;
+              lucide.createIcons({ nodes: [btnEl] });
+            }, 1500);
+          }
+        } else {
+          showToast(`Unable to copy ${label}`, 'error');
+        }
+      }
+
+      function getDeviceBadgeClasses(type) {
+        const t = String(type || '').toLowerCase();
+        if (t.includes('firewall')) return 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        if (t.includes('router')) return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20';
+        if (t.includes('core')) return 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/20';
+        if (t.includes('switch')) return 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20';
+        if (t.includes('access point') || t.includes('wireless')) return 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20';
+        if (t.includes('server')) return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+        return 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/20';
       }
 
       function getRoleBadgeClasses(role) {
-        const r = (role || '').toLowerCase();
-        if (r === 'master') return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25';
-        if (r === 'standby') return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25';
-        if (r === 'member') return 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/25';
-        return 'bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/15';
+        const r = String(role || '').toLowerCase();
+        if (r === 'active' || r === 'master') return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+        if (r === 'standby') return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20';
+        if (r === 'member') return 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20';
+        return 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-500/20';
+      }
+
+      function renderInlineCopyBtn(value, label) {
+        if (!value) return '';
+        return `<button type="button" class="inline-copy-btn opacity-40 group-hover:opacity-100 hover:opacity-100 p-1 rounded-md hover:bg-slate-200/80 dark:hover:bg-slate-700/80 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all shrink-0" data-copy-val="${escapeHtml(value)}" data-copy-label="${escapeHtml(label)}" title="Copy ${escapeHtml(label)}"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>`;
       }
 
       // =========================================================================
-      // 6. PAGE SWITCHING & HEADER SYNC
+      // 4. STORAGE ENGINE (INDEXEDDB WITH LOCALSTORAGE FALLBACK)
       // =========================================================================
-      function switchPage(pageKey) {
-        state.activePage = pageKey;
-        const isNodes = pageKey === 'nodes';
-
-        document.getElementById('pageNodes').classList.toggle('hidden', !isNodes);
-        document.getElementById('pageSwitches').classList.toggle('hidden', isNodes);
-
-        const tabNodes = document.getElementById('tabNodes');
-        const tabSwitches = document.getElementById('tabSwitches');
-
-        const activeCls = 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-xs';
-        const inactiveCls = 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
-
-        tabNodes.className = `inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${isNodes ? activeCls : inactiveCls}`;
-        tabSwitches.className = `inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${!isNodes ? activeCls : inactiveCls}`;
-
-        document.getElementById('tabNodesCount').className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${isNodes ? 'bg-blue-500/15 text-blue-600 dark:text-blue-300' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`;
-        document.getElementById('tabSwitchesCount').className = `px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold ${!isNodes ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`;
-
-        renderHeaderForActivePage();
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'pageKey' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
       }
 
-      function renderHeaderForActivePage() {
-        const p = state.pages[state.activePage];
-        document.getElementById('tabNodesCount').textContent = state.pages.nodes.rows.length.toLocaleString();
-        document.getElementById('tabSwitchesCount').textContent = state.pages.switches.rows.length.toLocaleString();
-        const totalHistoryCount = Math.min(MAX_HISTORY_SLOTS, p.githubHistory.length > 0 ? p.githubHistory.length : p.history.length);
-        document.getElementById('historyCountBadge').textContent = `(${totalHistoryCount}/${MAX_HISTORY_SLOTS})`;
+      async function savePageStorage(pageKey, payload) {
+        try {
+          const db = await openIDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put({ pageKey, ...payload });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          state.storageEngine = 'IndexedDB';
+        } catch {
+          try {
+            localStorage.setItem(LS_FALLBACK_PREFIX + pageKey, JSON.stringify(payload));
+            state.storageEngine = 'localStorage';
+          } catch (err) {
+            showToast('Storage quota exceeded; dataset kept in memory only.', 'warning');
+          }
+        }
+        document.getElementById('storageEngineLabel').textContent = state.storageEngine;
+      }
 
-        const pill = document.getElementById('activeDbPill');
-        const starterNotice = document.getElementById('starterNotice');
-        const starterText = document.getElementById('starterNoticeText');
-        const source = p.activeMeta.source || (p.activeMeta.isStarter ? 'demo' : 'local');
-
-        if (source === 'demo') {
-          starterNotice.classList.remove('hidden');
-          starterText.innerHTML = `<span class="font-semibold">Starter Demo (${p.rows.length} records)</span> — Viewing built-in sample data for <strong>${escapeHtml(p.label)}</strong>. Add <span class="font-mono font-medium">/data/${escapeHtml(p.defaultFileHint)}</span> to GitHub or click <strong>Upload Database</strong>.`;
-          pill.innerHTML = `
-            <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-            <span class="font-semibold text-slate-600 dark:text-slate-300">Demo</span>
-            <span class="text-slate-400">•</span>
-            <span class="font-mono font-semibold">${p.rows.length}</span>
-          `;
-        } else if (source === 'github') {
-          starterNotice.classList.add('hidden');
-          pill.innerHTML = `
-            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-            <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold text-[10px] uppercase tracking-wide shrink-0">GitHub /data</span>
-            <span class="font-medium truncate max-w-[140px] sm:max-w-[200px]" title="${escapeHtml(p.activeMeta.fileName)}">${escapeHtml(p.activeMeta.fileName)}</span>
-            <span class="text-slate-400">•</span>
-            <span class="font-mono font-semibold">${p.rows.length.toLocaleString()}</span>
-          `;
-        } else {
-          starterNotice.classList.add('hidden');
-          pill.innerHTML = `
-            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-            <span class="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold text-[10px] uppercase tracking-wide shrink-0">Local</span>
-            <span class="font-medium truncate max-w-[140px] sm:max-w-[200px]" title="${escapeHtml(p.activeMeta.fileName)}">${escapeHtml(p.activeMeta.fileName)}</span>
-            <span class="text-slate-400">•</span>
-            <span class="font-mono font-semibold">${p.rows.length.toLocaleString()}</span>
-          `;
+      async function loadPageStorage(pageKey) {
+        try {
+          const db = await openIDB();
+          const data = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(pageKey);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          state.storageEngine = 'IndexedDB';
+          document.getElementById('storageEngineLabel').textContent = state.storageEngine;
+          return data;
+        } catch {
+          try {
+            const raw = localStorage.getItem(LS_FALLBACK_PREFIX + pageKey);
+            state.storageEngine = 'localStorage';
+            document.getElementById('storageEngineLabel').textContent = state.storageEngine;
+            return raw ? JSON.parse(raw) : null;
+          } catch {
+            return null;
+          }
         }
       }
 
       // =========================================================================
-      // 6B. GITHUB /data AUTO-SYNC ENGINE (NO EXTRA ACCOUNTS)
+      // 5. SMART EXCEL & CSV PARSER (SHEETJS)
       // =========================================================================
-      function normalizeManifestEntries(rawList) {
-        if (!Array.isArray(rawList)) return [];
-        return rawList.slice(0, MAX_HISTORY_SLOTS).map((item, idx) => {
-          if (typeof item === 'string') {
-            return { id: `gh_${idx}_${item}`, file: item, label: item, date: '' };
+      function parseSpreadsheetBuffer(arrayBuffer, pageKey) {
+        const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+
+        if (!matrix || matrix.length === 0) {
+          throw new Error('The uploaded spreadsheet is empty.');
+        }
+
+        // Scan first 15 rows to locate the true header row
+        const expectedKeywords = pageKey === 'nodes'
+          ? ['site', 'caption', 'ip address', 'node id', 'device_type', 'appname']
+          : ['site', 'caption', 'ip address', 'serial number', 'mac address', 'model', 'switch number'];
+
+        let headerRowIdx = 0;
+        let bestScore = -1;
+        const scanLimit = Math.min(15, matrix.length);
+        for (let i = 0; i < scanLimit; i++) {
+          const row = matrix[i] || [];
+          let score = 0;
+          row.forEach(cell => {
+            const norm = String(cell || '').trim().toLowerCase();
+            if (expectedKeywords.some(k => norm === k || norm.includes(k))) score++;
+          });
+          if (score > bestScore) {
+            bestScore = score;
+            headerRowIdx = i;
           }
-          if (item && typeof item === 'object' && item.file) {
-            return {
-              id: `gh_${idx}_${item.file}`,
-              file: item.file,
-              label: item.label || item.file,
-              date: item.date || ''
+        }
+
+        const rawHeaders = (matrix[headerRowIdx] || []).map(h => String(h || '').trim());
+        const canonicalMap = pageKey === 'nodes'
+          ? {
+              'site': 'Site',
+              'caption': 'Caption',
+              'ip address': 'IP Address',
+              'ip_address': 'IP Address',
+              'ip': 'IP Address',
+              'appname': 'AppName',
+              'app name': 'AppName',
+              'appowner': 'AppOwner',
+              'app owner': 'AppOwner',
+              'device_type': 'Device_Type',
+              'device type': 'Device_Type',
+              'city': 'City',
+              'country': 'Country',
+              'switch_router_type': 'Switch_Router_Type',
+              'switch / router type': 'Switch_Router_Type',
+              'taskus_site': 'TaskUs_Site',
+              'taskus site': 'TaskUs_Site',
+              'node id': 'Node ID',
+              'nodeid': 'Node ID',
+              'node_id': 'Node ID'
+            }
+          : {
+              'site': 'Site',
+              'caption': 'Caption',
+              'ip address': 'IP Address',
+              'ip_address': 'IP Address',
+              'ip': 'IP Address',
+              'member count': 'Member Count',
+              'member_count': 'Member Count',
+              'switch number': 'Switch Number',
+              'switch_number': 'Switch Number',
+              'switch #': 'Switch Number',
+              'role': 'Role',
+              'serial number': 'Serial Number',
+              'serial_number': 'Serial Number',
+              'serial': 'Serial Number',
+              'mac address': 'Mac Address',
+              'mac_address': 'Mac Address',
+              'mac': 'Mac Address',
+              'model': 'Model',
+              'machine type': 'Machine Type',
+              'machine_type': 'Machine Type'
             };
-          }
-          return null;
-        }).filter(Boolean);
-      }
 
-      async function fetchGithubExcel(fileName, pageKey, meta = {}) {
-        const cleanFile = fileName.replace(/^\/+/, '');
-        const url = cleanFile.startsWith('data/') ? `./${cleanFile}?t=${Date.now()}` : `./data/${cleanFile}?t=${Date.now()}`;
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${cleanFile}`);
-        const buffer = await res.arrayBuffer();
-        const dataset = parseWorkbookForPage(buffer, meta.label || cleanFile, pageKey);
-        dataset.id = meta.id || `gh_${pageKey}_${cleanFile}`;
-        dataset.source = 'github';
-        dataset.filePath = cleanFile;
-        if (meta.date) dataset.uploadedAt = meta.date;
-        return dataset;
-      }
+        const omittedSet = pageKey === 'nodes' ? NODES_OMITTED_FIELDS : SWITCHES_OMITTED_FIELDS;
+        const baseColumns = pageKey === 'nodes' ? NODES_COLUMNS : SWITCHES_COLUMNS;
+        const extraColsSet = new Set();
+        const rows = [];
 
-      async function syncFromGithubData(silent = false) {
-        if (window.location.protocol === 'file:') {
-          if (!silent) showToast('GitHub /data sync requires http:// or https:// (e.g. GitHub Pages).', 'info');
-          return false;
+        for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+          const rawRow = matrix[r];
+          if (!rawRow || rawRow.every(c => String(c || '').trim() === '')) continue;
+
+          const obj = {};
+          baseColumns.forEach(c => (obj[c] = ''));
+
+          rawHeaders.forEach((h, idx) => {
+            if (!h) return;
+            const lower = h.toLowerCase();
+            if (omittedSet.has(lower)) return;
+
+            const val = rawRow[idx] !== undefined && rawRow[idx] !== null ? String(rawRow[idx]).trim() : '';
+            const mapped = canonicalMap[lower];
+            if (mapped) {
+              // Merge duplicate Caption columns cleanly (take first non-empty)
+              if (mapped === 'Caption') {
+                if (!obj.Caption && val) obj.Caption = val;
+              } else if (!obj[mapped] && val) {
+                obj[mapped] = val;
+              }
+            } else {
+              if (!obj[h] && val) obj[h] = val;
+              extraColsSet.add(h);
+            }
+          });
+
+          // Skip completely blank or footer summary rows
+          if (!obj.Caption && !obj['IP Address'] && !obj['Serial Number'] && !obj['Mac Address']) continue;
+          rows.push(obj);
         }
 
+        if (rows.length === 0) {
+          throw new Error('No valid records found in the uploaded file.');
+        }
+
+        return {
+          rows,
+          extraColumns: Array.from(extraColsSet)
+        };
+      }
+
+      // =========================================================================
+      // 6. GITHUB /data AUTO-SYNC ENGINE
+      // =========================================================================
+      async function syncFromGithubData(silent = false) {
+        if (state.isSyncing) return;
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        if (!isHttp) {
+          if (!silent) showToast('GitHub /data sync requires hosting over HTTP/HTTPS (e.g., GitHub Pages).', 'info');
+          return;
+        }
+
+        state.isSyncing = true;
         const icon = document.getElementById('syncNowIcon');
         if (icon) icon.classList.add('animate-spin');
 
-        let syncedCount = 0;
-        let manifest = null;
+        const cacheBust = `?t=${Date.now()}`;
+        let syncedAny = false;
 
         try {
-          const mRes = await fetch(`./data/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (mRes.ok) {
-            manifest = await mRes.json();
+          // 1. Try fetching ./data/manifest.json
+          let manifest = null;
+          try {
+            const mRes = await fetch(`./data/manifest.json${cacheBust}`, { cache: 'no-store' });
+            if (mRes.ok) manifest = await mRes.json();
+          } catch {
+            manifest = null;
           }
-        } catch {
-          manifest = null;
-        }
 
-        for (const pageKey of ['nodes', 'switches']) {
-          const p = state.pages[pageKey];
-          const manifestEntries = manifest ? normalizeManifestEntries(manifest[pageKey]) : [];
+          const targets = [
+            { pageKey: 'nodes', defaultUrl: './data/Report_SW_Nodes.xlsx', defaultName: 'Report_SW_Nodes.xlsx' },
+            { pageKey: 'switches', defaultUrl: './data/Report_Switches_Mac_Address.xlsx', defaultName: 'Report_Switches_Mac_Address.xlsx' }
+          ];
 
-          if (manifestEntries.length > 0) {
-            p.githubHistory = manifestEntries;
-            const latest = manifestEntries[0];
-            try {
-              const dataset = await fetchGithubExcel(latest.file, pageKey, latest);
-              syncDatasetToPage(pageKey, dataset, false, 'github');
-              syncedCount++;
-            } catch (err) {
-              console.warn(`Failed to fetch manifest file for ${pageKey}:`, err);
+          for (const t of targets) {
+            const p = state.pages[t.pageKey];
+            let fileUrl = t.defaultUrl;
+            let fileName = t.defaultName;
+            let uploadedAt = new Date().toISOString();
+
+            if (manifest && manifest[t.pageKey]) {
+              const mPage = manifest[t.pageKey];
+              if (mPage.latest && mPage.latest.file) {
+                fileUrl = mPage.latest.file.startsWith('./') || mPage.latest.file.startsWith('/') ? mPage.latest.file : `./data/${mPage.latest.file}`;
+                fileName = mPage.latest.name || mPage.latest.file;
+                uploadedAt = mPage.latest.updatedAt || uploadedAt;
+              }
+              if (Array.isArray(mPage.history)) {
+                p.githubHistory = mPage.history.slice(0, MAX_HISTORY_SLOTS).map((h, i) => ({
+                  id: `gh_${t.pageKey}_${i}_${h.file}`,
+                  fileName: h.name || h.file,
+                  fileUrl: h.file.startsWith('./') || h.file.startsWith('/') ? h.file : `./data/${h.file}`,
+                  uploadedAt: h.updatedAt || null,
+                  recordCount: h.recordCount || null,
+                  source: 'github'
+                }));
+              }
             }
-          } else {
-            p.githubHistory = [];
+
             try {
-              const dataset = await fetchGithubExcel(p.defaultFileHint, pageKey, {
-                id: `gh_default_${pageKey}`,
-                label: p.defaultFileHint
-              });
-              syncDatasetToPage(pageKey, dataset, false, 'github');
-              syncedCount++;
+              const res = await fetch(`${fileUrl}${cacheBust}`, { cache: 'no-store' });
+              if (res.ok) {
+                const buf = await res.arrayBuffer();
+                const parsed = parseSpreadsheetBuffer(buf, t.pageKey);
+                p.rows = parsed.rows;
+                p.extraColumns = parsed.extraColumns;
+                p.activeId = `github_latest_${t.pageKey}`;
+                p.activeMeta = {
+                  fileName,
+                  uploadedAt,
+                  isStarter: false,
+                  source: 'github'
+                };
+                syncedAny = true;
+              }
             } catch {
-              // No /data file present yet; keep cached IndexedDB or Starter Demo
+              // Ignore missing individual file
             }
           }
-        }
 
-        if (icon) icon.classList.remove('animate-spin');
-
-        if (syncedCount > 0) {
-          showToast(`Synced ${syncedCount} database${syncedCount > 1 ? 's' : ''} from GitHub /data`, 'success');
-          return true;
-        } else if (!silent) {
-          showToast('No /data Excel files found on server. Using local/demo data.', 'info');
+          if (syncedAny) {
+            refreshAllPages();
+            showToast('Synced latest databases from GitHub /data folder!', 'success');
+          } else if (!silent) {
+            showToast('No Excel files found in ./data/ folder. Check GitHub Sync Setup.', 'warning');
+          }
+        } catch (err) {
+          if (!silent) showToast(`GitHub sync error: ${err.message}`, 'error');
+        } finally {
+          state.isSyncing = false;
+          if (icon) icon.classList.remove('animate-spin');
         }
-        return false;
       }
 
-      // =========================================================================
-      // 7. DATA SYNC, FILTERING, SORTING & RENDERING (BOTH PAGES)
-      // =========================================================================
-      function syncDatasetToPage(pageKey, dataset, isStarter = false, sourceOverride = null) {
-        const p = state.pages[pageKey];
-        const source = sourceOverride || dataset.source || (isStarter ? 'demo' : 'local');
-        p.rows = dataset.rows || [];
-        p.extraColumns = dataset.extraColumns || [];
-        p.activeId = isStarter ? null : dataset.id;
-        p.activeMeta = {
-          fileName: dataset.fileName,
-          uploadedAt: dataset.uploadedAt,
-          isStarter,
-          source
+      function downloadSampleManifest() {
+        const sample = {
+          nodes: {
+            latest: {
+              file: 'Report_SW_Nodes.xlsx',
+              name: 'Report_SW_Nodes.xlsx',
+              updatedAt: new Date().toISOString()
+            },
+            history: [
+              { file: 'Report_SW_Nodes.xlsx', name: 'Report_SW_Nodes (Latest)', updatedAt: new Date().toISOString() }
+            ]
+          },
+          switches: {
+            latest: {
+              file: 'Report_Switches_Mac_Address.xlsx',
+              name: 'Report_Switches_Mac_Address.xlsx',
+              updatedAt: new Date().toISOString()
+            },
+            history: [
+              { file: 'Report_Switches_Mac_Address.xlsx', name: 'Report_Switches_Mac_Address (Latest)', updatedAt: new Date().toISOString() }
+            ]
+          }
         };
-
-        // Reset search/filters/pagination
-        p.search = '';
-        Object.keys(p.filters).forEach(k => (p.filters[k] = ''));
-        p.pagination.page = 1;
-
-        if (pageKey === 'nodes') {
-          document.getElementById('nodesSearch').value = '';
-          document.getElementById('nodesClearSearch').classList.add('hidden');
-          populateNodesDropdowns();
-          applyNodesAndRender();
-        } else {
-          document.getElementById('switchesSearch').value = '';
-          document.getElementById('switchesClearSearch').classList.add('hidden');
-          populateSwitchesDropdowns();
-          applySwitchesAndRender();
-        }
-
-        renderHeaderForActivePage();
+        const blob = new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'manifest.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded sample manifest.json', 'success');
       }
 
-      // --- PAGE 1: SW NODES ---
+      // =========================================================================
+      // 7. PASSWORD PROTECTION MODAL
+      // =========================================================================
+      function requirePassword(subtitle, onAuthorized) {
+        state.pendingAuthAction = onAuthorized;
+        document.getElementById('passwordModalSubtitle').textContent = subtitle || 'Enter password to proceed';
+        const input = document.getElementById('passwordInput');
+        const err = document.getElementById('passwordError');
+        input.value = '';
+        input.type = 'password';
+        document.getElementById('eyeIconShow').classList.remove('hidden');
+        document.getElementById('eyeIconHide').classList.add('hidden');
+        err.classList.add('hidden');
+
+        const modal = document.getElementById('passwordModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => input.focus(), 50);
+      }
+
+      function closePasswordModal() {
+        const modal = document.getElementById('passwordModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        state.pendingAuthAction = null;
+      }
+
+      // =========================================================================
+      // 8. PAGE 1: SW NODES RENDERING & FILTERING
+      // =========================================================================
       function populateNodesDropdowns() {
         const rows = state.pages.nodes.rows;
         const configs = [
-          ['nodesFilterRegion', 'Region', 'All Regions'],
-          ['nodesFilterDeviceType', 'Device_Type', 'All Device Types'],
-          ['nodesFilterManagedBy', 'ManagedBy', 'All Teams'],
-          ['nodesFilterSite', 'Site', 'All Sites']
+          ['nodesFilterSite', 'Site', 'All Sites'],
+          ['nodesFilterDeviceType', 'Device_Type', 'All Device Types']
         ];
         configs.forEach(([id, field, label]) => {
           const sel = document.getElementById(id);
@@ -1369,118 +1283,110 @@
         const f = p.filters;
 
         let res = p.rows.filter(r => {
-          if (f.Region && r.Region !== f.Region) return false;
-          if (f.Device_Type && r.Device_Type !== f.Device_Type) return false;
-          if (f.ManagedBy && r.ManagedBy !== f.ManagedBy) return false;
           if (f.Site && r.Site !== f.Site) return false;
+          if (f.Device_Type && r.Device_Type !== f.Device_Type) return false;
           if (q) {
-            for (const k of Object.keys(r)) {
-              if (r[k] && String(r[k]).toLowerCase().includes(q)) return true;
-            }
-            return false;
+            const hay = Object.values(r).join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
           }
           return true;
         });
 
+        // Sort
         const { column, direction } = p.sort;
-        const mult = direction === 'asc' ? 1 : -1;
+        const dir = direction === 'asc' ? 1 : -1;
         res.sort((a, b) => {
-          const va = a[column] ?? '';
-          const vb = b[column] ?? '';
-          if (column === 'Node ID') {
-            const na = parseFloat(va), nb = parseFloat(vb);
-            if (!isNaN(na) && !isNaN(nb)) return (na - nb) * mult;
-          }
-          return String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: 'base' }) * mult;
+          const av = String(a[column] || '');
+          const bv = String(b[column] || '');
+          return av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' }) * dir;
         });
 
         p.filtered = res;
-        const totalPages = Math.max(1, Math.ceil(res.length / p.pagination.pageSize));
-        if (p.pagination.page > totalPages) p.pagination.page = totalPages;
-
-        // KPIs
-        document.getElementById('nodesKpiTotal').textContent = res.length.toLocaleString();
-        document.getElementById('nodesKpiSub').textContent = `${res.length.toLocaleString()} of ${p.rows.length.toLocaleString()} matching`;
-        document.getElementById('nodesKpiSites').textContent = new Set(res.map(r => r.Site).filter(Boolean)).size.toLocaleString();
-        document.getElementById('nodesKpiDeviceTypes').textContent = new Set(res.map(r => r.Device_Type).filter(Boolean)).size.toLocaleString();
-        document.getElementById('nodesKpiRegions').textContent = new Set(res.map(r => r.Region).filter(Boolean)).size.toLocaleString();
-
-        renderSortIndicators('nodes');
+        updateNodesKpis();
         renderNodesTable();
+      }
+
+      function updateNodesKpis() {
+        const p = state.pages.nodes;
+        const rows = p.filtered;
+        document.getElementById('nodesKpiTotal').textContent = rows.length.toLocaleString();
+        document.getElementById('nodesKpiSub').textContent = `${rows.length.toLocaleString()} of ${p.rows.length.toLocaleString()} matching`;
+        document.getElementById('nodesKpiSites').textContent = new Set(rows.map(r => r.Site).filter(Boolean)).size.toLocaleString();
+        document.getElementById('nodesKpiDeviceTypes').textContent = new Set(rows.map(r => r.Device_Type).filter(Boolean)).size.toLocaleString();
+        document.getElementById('nodesKpiCountries').textContent = new Set(rows.map(r => r.Country).filter(Boolean)).size.toLocaleString();
+        document.getElementById('tabNodesCount').textContent = p.rows.length.toLocaleString();
       }
 
       function renderNodesTable() {
         const p = state.pages.nodes;
         const tbody = document.getElementById('nodesTableBody');
-        const empty = document.getElementById('nodesEmptyState');
+        const emptyState = document.getElementById('nodesEmptyState');
         const total = p.filtered.length;
-        const { page, pageSize } = p.pagination;
-        const totalPages = Math.max(1, Math.ceil(total / pageSize));
-        const start = (page - 1) * pageSize;
-        const end = Math.min(start + pageSize, total);
-        const slice = p.filtered.slice(start, end);
+        const totalPages = Math.max(1, Math.ceil(total / p.pagination.pageSize));
+        if (p.pagination.page > totalPages) p.pagination.page = totalPages;
 
-        if (total === 0) {
+        const startIdx = (p.pagination.page - 1) * p.pagination.pageSize;
+        const slice = p.filtered.slice(startIdx, startIdx + p.pagination.pageSize);
+
+        if (slice.length === 0) {
           tbody.innerHTML = '';
-          empty.classList.remove('hidden');
+          emptyState.classList.remove('hidden');
         } else {
-          empty.classList.add('hidden');
-          tbody.innerHTML = slice.map((r, i) => `
-            <tr data-node-idx="${start + i}" class="hover:bg-blue-50/50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors group">
-              <td class="px-4 py-3 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">${escapeHtml(r.Site || '—')}</td>
-              <td class="px-4 py-3 whitespace-nowrap">
-                <div class="inline-flex items-center gap-1.5">
-                  <span class="font-semibold text-slate-900 dark:text-white">${escapeHtml(r.Caption || '—')}</span>
-                  ${renderInlineCopyBtn(r.Caption, 'Caption')}
-                </div>
-              </td>
-              <td class="px-4 py-3 whitespace-nowrap">
-                <div class="inline-flex items-center gap-1.5">
-                  <span class="font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">${escapeHtml(r['IP Address'] || '—')}</span>
-                  ${renderInlineCopyBtn(r['IP Address'], 'IP')}
-                </div>
-              </td>
-              <td class="px-4 py-3 whitespace-nowrap">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getDeviceBadgeClasses(r.Device_Type)}">${escapeHtml(r.Device_Type || 'Unknown')}</span>
-              </td>
-              <td class="px-4 py-3 text-xs text-slate-700 dark:text-slate-300 max-w-[180px] truncate" title="${escapeHtml(r.AppName)}">${escapeHtml(r.AppName || '—')}</td>
-              <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(r.ManagedBy || '—')}</td>
-              <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(r.Region || '—')}</td>
-              <td class="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(r['Node ID'] || '—')}</td>
-              <td class="px-4 py-3 text-right whitespace-nowrap">
-                <span class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform">
-                  Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                </span>
-              </td>
-            </tr>
-          `).join('');
-          lucide.createIcons({ nodes: [tbody] });
-          bindInlineCopyButtons(tbody);
-
-          tbody.querySelectorAll('tr[data-node-idx]').forEach(tr => {
-            tr.addEventListener('click', () => {
-              const idx = parseInt(tr.getAttribute('data-node-idx'), 10);
-              openNodeDetailsDrawer(p.filtered[idx]);
-            });
-          });
+          emptyState.classList.add('hidden');
+          tbody.innerHTML = slice.map((r, i) => {
+            const globalIdx = startIdx + i;
+            const loc = [r.City, r.Country].filter(Boolean).join(', ') || '—';
+            return `
+              <tr class="group hover:bg-blue-50/60 dark:hover:bg-slate-800/60 cursor-pointer transition-colors" data-page="nodes" data-idx="${globalIdx}">
+                <td class="px-4 py-3 whitespace-nowrap font-semibold text-slate-900 dark:text-white">${escapeHtml(r.Site || '—')}</td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400">
+                    <span>${escapeHtml(r.Caption || '—')}</span>
+                    ${renderInlineCopyBtn(r.Caption, 'Caption')}
+                  </div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                    <span>${escapeHtml(r['IP Address'] || '—')}</span>
+                    ${renderInlineCopyBtn(r['IP Address'], 'IP Address')}
+                  </div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getDeviceBadgeClasses(r.Device_Type)}">${escapeHtml(r.Device_Type || 'Unknown')}</span>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap text-xs sm:text-sm text-slate-700 dark:text-slate-300">${escapeHtml(r.AppName || '—')}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-xs sm:text-sm text-slate-600 dark:text-slate-400">${escapeHtml(loc)}</td>
+                <td class="px-4 py-3 whitespace-nowrap font-mono text-xs text-slate-500 dark:text-slate-400">${escapeHtml(r['Node ID'] || '—')}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-right">
+                  <button type="button" class="inspect-row-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 transition-colors" data-page="nodes" data-idx="${globalIdx}">
+                    Details
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
         }
 
-        document.getElementById('nodesPaginationInfo').textContent = total === 0
-          ? 'Showing 0 of 0'
-          : `Showing ${(start + 1).toLocaleString()}–${end.toLocaleString()} of ${total.toLocaleString()}`;
-        document.getElementById('nodesPageIndicator').textContent = `Page ${page} of ${totalPages}`;
-        document.getElementById('nodesBtnFirst').disabled = page <= 1;
-        document.getElementById('nodesBtnPrev').disabled = page <= 1;
-        document.getElementById('nodesBtnNext').disabled = page >= totalPages;
-        document.getElementById('nodesBtnLast').disabled = page >= totalPages;
+        const endIdx = Math.min(total, startIdx + slice.length);
+        document.getElementById('nodesPaginationInfo').textContent = total === 0 ? 'Showing 0 of 0' : `Showing ${(startIdx + 1).toLocaleString()}–${endIdx.toLocaleString()} of ${total.toLocaleString()}`;
+        document.getElementById('nodesPageIndicator').textContent = `Page ${p.pagination.page} of ${totalPages}`;
+        document.getElementById('nodesBtnFirst').disabled = p.pagination.page <= 1;
+        document.getElementById('nodesBtnPrev').disabled = p.pagination.page <= 1;
+        document.getElementById('nodesBtnNext').disabled = p.pagination.page >= totalPages;
+        document.getElementById('nodesBtnLast').disabled = p.pagination.page >= totalPages;
+
+        updateSortIndicators('nodes');
+        lucide.createIcons({ nodes: [tbody] });
       }
 
-      // --- PAGE 2: SWITCH MAC & SERIAL ---
+      // =========================================================================
+      // 9. PAGE 2: SWITCH MAC & SERIAL RENDERING & FILTERING
+      // =========================================================================
       function populateSwitchesDropdowns() {
         const rows = state.pages.switches.rows;
         const configs = [
           ['switchesFilterSite', 'Site', 'All Sites'],
-          ['switchesFilterType', 'Switch_Router_Type', 'All Switch Types'],
           ['switchesFilterRole', 'Role', 'All Roles'],
           ['switchesFilterModel', 'Model', 'All Models']
         ];
@@ -1494,146 +1400,133 @@
 
       function applySwitchesAndRender() {
         const p = state.pages.switches;
-        const rawQ = p.search.trim();
-        const q = rawQ.toLowerCase();
-        const normMacQ = normalizeMac(rawQ);
+        const qRaw = p.search.trim().toLowerCase();
+        const qMacNorm = normalizeMac(qRaw);
         const f = p.filters;
 
         let res = p.rows.filter(r => {
           if (f.Site && r.Site !== f.Site) return false;
-          if (f.Switch_Router_Type && r.Switch_Router_Type !== f.Switch_Router_Type) return false;
           if (f.Role && r.Role !== f.Role) return false;
           if (f.Model && r.Model !== f.Model) return false;
-
-          if (q) {
-            // Smart MAC normalization match
-            if (normMacQ.length >= 2 && r['Mac Address']) {
-              if (normalizeMac(r['Mac Address']).includes(normMacQ)) return true;
-            }
-            // Standard substring search across all columns
-            for (const k of Object.keys(r)) {
-              if (r[k] && String(r[k]).toLowerCase().includes(q)) return true;
-            }
-            return false;
+          if (qRaw) {
+            const hay = Object.values(r).join(' ').toLowerCase();
+            const rowMacNorm = normalizeMac(r['Mac Address']);
+            const matchesText = hay.includes(qRaw);
+            const matchesMac = qMacNorm.length >= 2 && rowMacNorm.includes(qMacNorm);
+            if (!matchesText && !matchesMac) return false;
           }
           return true;
         });
 
+        // Sort
         const { column, direction } = p.sort;
-        const mult = direction === 'asc' ? 1 : -1;
+        const dir = direction === 'asc' ? 1 : -1;
         res.sort((a, b) => {
-          const va = a[column] ?? '';
-          const vb = b[column] ?? '';
-          if (column === 'Switch Number' || column === 'Member Count') {
-            const na = parseFloat(va), nb = parseFloat(vb);
-            if (!isNaN(na) && !isNaN(nb)) return (na - nb) * mult;
-          }
-          return String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: 'base' }) * mult;
+          const av = String(a[column] || '');
+          const bv = String(b[column] || '');
+          return av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' }) * dir;
         });
 
         p.filtered = res;
-        const totalPages = Math.max(1, Math.ceil(res.length / p.pagination.pageSize));
-        if (p.pagination.page > totalPages) p.pagination.page = totalPages;
-
-        // KPIs
-        document.getElementById('switchesKpiTotal').textContent = res.length.toLocaleString();
-        document.getElementById('switchesKpiSub').textContent = `${res.length.toLocaleString()} of ${p.rows.length.toLocaleString()} matching`;
-        document.getElementById('switchesKpiStacks').textContent = new Set(res.map(r => r.Caption).filter(Boolean)).size.toLocaleString();
-        document.getElementById('switchesKpiSites').textContent = new Set(res.map(r => r.Site).filter(Boolean)).size.toLocaleString();
-        document.getElementById('switchesKpiModels').textContent = new Set(res.map(r => r.Model).filter(Boolean)).size.toLocaleString();
-
-        renderSortIndicators('switches');
+        updateSwitchesKpis();
         renderSwitchesTable();
+      }
+
+      function updateSwitchesKpis() {
+        const p = state.pages.switches;
+        const rows = p.filtered;
+        document.getElementById('switchesKpiTotal').textContent = rows.length.toLocaleString();
+        document.getElementById('switchesKpiSub').textContent = `${rows.length.toLocaleString()} of ${p.rows.length.toLocaleString()} matching`;
+        document.getElementById('switchesKpiStacks').textContent = new Set(rows.map(r => r.Caption).filter(Boolean)).size.toLocaleString();
+        document.getElementById('switchesKpiSites').textContent = new Set(rows.map(r => r.Site).filter(Boolean)).size.toLocaleString();
+        document.getElementById('switchesKpiModels').textContent = new Set(rows.map(r => r.Model).filter(Boolean)).size.toLocaleString();
+        document.getElementById('tabSwitchesCount').textContent = p.rows.length.toLocaleString();
       }
 
       function renderSwitchesTable() {
         const p = state.pages.switches;
         const tbody = document.getElementById('switchesTableBody');
-        const empty = document.getElementById('switchesEmptyState');
+        const emptyState = document.getElementById('switchesEmptyState');
         const total = p.filtered.length;
-        const { page, pageSize } = p.pagination;
-        const totalPages = Math.max(1, Math.ceil(total / pageSize));
-        const start = (page - 1) * pageSize;
-        const end = Math.min(start + pageSize, total);
-        const slice = p.filtered.slice(start, end);
+        const totalPages = Math.max(1, Math.ceil(total / p.pagination.pageSize));
+        if (p.pagination.page > totalPages) p.pagination.page = totalPages;
 
-        if (total === 0) {
+        const startIdx = (p.pagination.page - 1) * p.pagination.pageSize;
+        const slice = p.filtered.slice(startIdx, startIdx + p.pagination.pageSize);
+
+        if (slice.length === 0) {
           tbody.innerHTML = '';
-          empty.classList.remove('hidden');
+          emptyState.classList.remove('hidden');
         } else {
-          empty.classList.add('hidden');
+          emptyState.classList.add('hidden');
           tbody.innerHTML = slice.map((r, i) => {
-            const stackLabel = r['Switch Number'] || r['Member Count']
-              ? `#${r['Switch Number'] || '?'} / ${r['Member Count'] || '?'}`
-              : '—';
+            const globalIdx = startIdx + i;
+            const swNum = r['Switch Number'] || '—';
+            const memCnt = r['Member Count'] || '—';
             return `
-              <tr data-switch-idx="${start + i}" class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 cursor-pointer transition-colors group">
-                <td class="px-4 py-3 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">${escapeHtml(r.Site || '—')}</td>
+              <tr class="group hover:bg-indigo-50/60 dark:hover:bg-slate-800/60 cursor-pointer transition-colors" data-page="switches" data-idx="${globalIdx}">
+                <td class="px-4 py-3 whitespace-nowrap font-semibold text-slate-900 dark:text-white">${escapeHtml(r.Site || '—')}</td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1.5">
-                    <span class="font-semibold text-slate-900 dark:text-white">${escapeHtml(r.Caption || '—')}</span>
+                  <div class="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                    <span>${escapeHtml(r.Caption || '—')}</span>
                     ${renderInlineCopyBtn(r.Caption, 'Caption')}
                   </div>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1.5">
-                    <span class="font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">${escapeHtml(r['IP Address'] || '—')}</span>
-                    ${renderInlineCopyBtn(r['IP Address'], 'IP')}
+                  <div class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-700 dark:text-slate-300">
+                    <span>${escapeHtml(r['IP Address'] || '—')}</span>
+                    ${renderInlineCopyBtn(r['IP Address'], 'IP Address')}
                   </div>
                 </td>
-                <td class="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(stackLabel)}</td>
-                <td class="px-4 py-3 whitespace-nowrap">
-                  ${r.Role ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getRoleBadgeClasses(r.Role)}">${escapeHtml(r.Role)}</span>` : '<span class="text-xs text-slate-400">—</span>'}
+                <td class="px-4 py-3 whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-300">
+                  SW #${escapeHtml(swNum)} <span class="text-slate-400">/ ${escapeHtml(memCnt)}</span>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1.5">
-                    <span class="font-mono text-xs text-slate-800 dark:text-slate-200">${escapeHtml(r['Serial Number'] || '—')}</span>
-                    ${renderInlineCopyBtn(r['Serial Number'], 'Serial')}
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getRoleBadgeClasses(r.Role)}">${escapeHtml(r.Role || '—')}</span>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-800 dark:text-slate-200">
+                    <span>${escapeHtml(r['Serial Number'] || '—')}</span>
+                    ${renderInlineCopyBtn(r['Serial Number'], 'Serial Number')}
                   </div>
                 </td>
                 <td class="px-4 py-3 whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1.5">
-                    <span class="font-mono text-xs text-indigo-700 dark:text-indigo-300">${escapeHtml(r['Mac Address'] || '—')}</span>
-                    ${renderInlineCopyBtn(r['Mac Address'], 'MAC')}
+                  <div class="inline-flex items-center gap-1.5 font-mono text-xs text-slate-800 dark:text-slate-200">
+                    <span>${escapeHtml(r['Mac Address'] || '—')}</span>
+                    ${renderInlineCopyBtn(r['Mac Address'], 'MAC Address')}
                   </div>
                 </td>
-                <td class="px-4 py-3 text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">${escapeHtml(r.Model || '—')}</td>
-                <td class="px-4 py-3 text-right whitespace-nowrap">
-                  <span class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 group-hover:translate-x-0.5 transition-transform">
-                    Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                  </span>
+                <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-700 dark:text-slate-300">${escapeHtml(r.Model || '—')}</td>
+                <td class="px-4 py-3 whitespace-nowrap text-right">
+                  <button type="button" class="inspect-row-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-200 transition-colors" data-page="switches" data-idx="${globalIdx}">
+                    Details
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </button>
                 </td>
               </tr>
             `;
           }).join('');
-          lucide.createIcons({ nodes: [tbody] });
-          bindInlineCopyButtons(tbody);
-
-          tbody.querySelectorAll('tr[data-switch-idx]').forEach(tr => {
-            tr.addEventListener('click', () => {
-              const idx = parseInt(tr.getAttribute('data-switch-idx'), 10);
-              openSwitchDetailsDrawer(p.filtered[idx]);
-            });
-          });
         }
 
-        document.getElementById('switchesPaginationInfo').textContent = total === 0
-          ? 'Showing 0 of 0'
-          : `Showing ${(start + 1).toLocaleString()}–${end.toLocaleString()} of ${total.toLocaleString()}`;
-        document.getElementById('switchesPageIndicator').textContent = `Page ${page} of ${totalPages}`;
-        document.getElementById('switchesBtnFirst').disabled = page <= 1;
-        document.getElementById('switchesBtnPrev').disabled = page <= 1;
-        document.getElementById('switchesBtnNext').disabled = page >= totalPages;
-        document.getElementById('switchesBtnLast').disabled = page >= totalPages;
+        const endIdx = Math.min(total, startIdx + slice.length);
+        document.getElementById('switchesPaginationInfo').textContent = total === 0 ? 'Showing 0 of 0' : `Showing ${(startIdx + 1).toLocaleString()}–${endIdx.toLocaleString()} of ${total.toLocaleString()}`;
+        document.getElementById('switchesPageIndicator').textContent = `Page ${p.pagination.page} of ${totalPages}`;
+        document.getElementById('switchesBtnFirst').disabled = p.pagination.page <= 1;
+        document.getElementById('switchesBtnPrev').disabled = p.pagination.page <= 1;
+        document.getElementById('switchesBtnNext').disabled = p.pagination.page >= totalPages;
+        document.getElementById('switchesBtnLast').disabled = p.pagination.page >= totalPages;
+
+        updateSortIndicators('switches');
+        lucide.createIcons({ nodes: [tbody] });
       }
 
-      function renderSortIndicators(pageKey) {
-        const sort = state.pages[pageKey].sort;
+      function updateSortIndicators(pageKey) {
+        const p = state.pages[pageKey];
         document.querySelectorAll(`th.sortable[data-page="${pageKey}"]`).forEach(th => {
-          const col = th.getAttribute('data-sort');
           const ind = th.querySelector('.sort-indicator');
-          if (col === sort.column) {
-            ind.textContent = sort.direction === 'asc' ? '↑' : '↓';
+          if (!ind) return;
+          if (th.dataset.sort === p.sort.column) {
+            ind.textContent = p.sort.direction === 'asc' ? '↑' : '↓';
             ind.classList.remove('opacity-40');
             ind.classList.add('text-blue-600', 'dark:text-blue-400', 'opacity-100');
           } else {
@@ -1645,436 +1538,289 @@
       }
 
       // =========================================================================
-      // 8. SLIDE-OVER DETAILS DRAWER (NODE DETAILS & SWITCH DETAILS)
+      // 10. DETAILS DRAWER & CROSS-PAGE LINKING
       // =========================================================================
-      function renderDrawerField(label, value, isMono = false, copyable = false) {
+      function renderDetailRow(label, value, mono = false, copyable = false) {
+        const display = value ? escapeHtml(value) : '<span class="text-slate-400">—</span>';
+        const copyBtn = copyable && value
+          ? `<button type="button" class="drawer-copy-btn p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-copy-val="${escapeHtml(value)}" data-copy-label="${escapeHtml(label)}" title="Copy ${escapeHtml(label)}"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>`
+          : '';
         return `
-          <div class="flex items-start justify-between gap-3 py-2 border-b border-slate-100 dark:border-slate-800/80 last:border-0">
+          <div class="flex items-start justify-between gap-4 py-2.5 border-b border-slate-100 dark:border-slate-800/80 last:border-0">
             <span class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">${escapeHtml(label)}</span>
             <div class="flex items-center gap-1.5 text-right min-w-0">
-              <span class="text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 break-all ${isMono ? 'font-mono' : ''}">${escapeHtml(value || '—')}</span>
-              ${copyable && value ? `
-                <button type="button" data-drawer-copy="${escapeHtml(value)}" data-copy-label="${escapeHtml(label)}" class="p-1 rounded-md text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/10 shrink-0" title="Copy ${escapeHtml(label)}">
-                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                </button>
-              ` : ''}
+              <span class="text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 break-all ${mono ? 'font-mono' : ''}">${display}</span>
+              ${copyBtn}
             </div>
           </div>
         `;
       }
 
-      function renderDrawerQuickCopyBar(items) {
-        const bar = document.getElementById('drawerQuickCopyBar');
-        const valid = items.filter(it => it.value);
-        if (valid.length === 0) {
-          bar.innerHTML = '';
-          return;
-        }
-        bar.innerHTML = valid.map(it => `
-          <button
-            type="button"
-            data-copy-pill="true"
-            data-copy-pill-label="${escapeHtml(it.btnText)}"
-            data-drawer-copy="${escapeHtml(it.value)}"
-            data-copy-label="${escapeHtml(it.toastLabel)}"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-500/15 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-300 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-500/40 transition-colors"
-          >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>${escapeHtml(it.btnText)}</span>
-          </button>
-        `).join('');
-        lucide.createIcons({ nodes: [bar] });
-        bindDrawerCopyButtons(bar);
-      }
+      function openDrawer(pageKey, row) {
+        if (!row) return;
+        state.drawerContext = { pageKey, row };
 
-      function openNodeDetailsDrawer(node) {
-        if (!node) return;
-        state.drawerContext = { page: 'nodes', record: node };
+        const badgeEl = document.getElementById('drawerBadge');
+        const subMetaEl = document.getElementById('drawerSubMeta');
+        const titleEl = document.getElementById('drawerTitle');
+        const quickBar = document.getElementById('drawerQuickCopyBar');
+        const contentEl = document.getElementById('drawerContent');
 
-        const badge = document.getElementById('drawerBadge');
-        badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${getDeviceBadgeClasses(node.Device_Type)}`;
-        badge.textContent = node.Device_Type || 'Unknown';
-        document.getElementById('drawerSubMeta').textContent = `Node ID: #${node['Node ID'] || 'N/A'}`;
-        document.getElementById('drawerTitle').textContent = node.Caption || 'Unnamed Node';
+        titleEl.textContent = row.Caption || row['IP Address'] || 'Record Details';
 
-        renderDrawerQuickCopyBar([
-          { btnText: 'Copy Caption', toastLabel: 'Caption', value: node.Caption },
-          { btnText: 'Copy IP', toastLabel: 'IP', value: node['IP Address'] }
-        ]);
+        const makeQuickBtn = (label, val) => val
+          ? `<button type="button" class="drawer-copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-blue-600 hover:text-white dark:bg-slate-800 dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 transition-colors" data-copy-val="${escapeHtml(val)}" data-copy-label="${escapeHtml(label)}"><i data-lucide="copy" class="w-3 h-3"></i>Copy ${escapeHtml(label)}</button>`
+          : '';
 
-        // Cross-page lookup in Switch MAC & Serial
-        const matchingSwitch = state.pages.switches.rows.find(s =>
-          (node.Caption && s.Caption && s.Caption.toLowerCase() === node.Caption.toLowerCase()) ||
-          (node['IP Address'] && s['IP Address'] && s['IP Address'] === node['IP Address'])
-        );
+        if (pageKey === 'nodes') {
+          badgeEl.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${getDeviceBadgeClasses(row.Device_Type)}`;
+          badgeEl.textContent = row.Device_Type || 'SW Node';
+          subMetaEl.textContent = row['Node ID'] ? `Node ID: ${row['Node ID']}` : '';
+          quickBar.innerHTML = makeQuickBtn('Caption', row.Caption) + makeQuickBtn('IP', row['IP Address']);
 
-        const crossLinkHtml = matchingSwitch ? `
-          <button id="btnCrossToSwitches" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition-colors">
-            <span class="inline-flex items-center gap-2">
-              <i data-lucide="cpu" class="w-4 h-4"></i>
-              View in Switch MAC &amp; Serial
-            </span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        ` : '';
+          // Check matching switches on Switch MAC & Serial page
+          const matchingSwitches = state.pages.switches.rows.filter(
+            s => (row.Caption && s.Caption && s.Caption.toLowerCase() === row.Caption.toLowerCase()) ||
+                 (row['IP Address'] && s['IP Address'] && s['IP Address'] === row['IP Address'])
+          );
 
-        const content = document.getElementById('drawerContent');
-        content.innerHTML = `
-          ${crossLinkHtml}
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="server" class="w-3.5 h-3.5 text-blue-500"></i> Identity
-            </h4>
-            ${renderDrawerField('Caption', node.Caption, true, true)}
-            ${renderDrawerField('Node ID', node['Node ID'], true, true)}
-            ${renderDrawerField('Device Type', node.Device_Type)}
-            ${renderDrawerField('Switch / Router Type', node.Switch_Router_Type)}
-          </div>
+          const crossLinkHtml = matchingSwitches.length > 0
+            ? `<div class="rounded-xl bg-indigo-500/10 border border-indigo-500/20 p-3.5 flex items-center justify-between gap-3">
+                 <div class="text-xs text-indigo-800 dark:text-indigo-200">
+                   <p class="font-semibold">Found ${matchingSwitches.length} matching record(s) in Switch MAC &amp; Serial</p>
+                   <p class="opacity-80 mt-0.5">View serial numbers, MAC addresses &amp; stack members</p>
+                 </div>
+                 <button type="button" id="btnCrossToSwitches" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+                   Open <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                 </button>
+               </div>`
+            : '';
 
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="network" class="w-3.5 h-3.5 text-emerald-500"></i> Network &amp; Application
-            </h4>
-            ${renderDrawerField('IP Address', node['IP Address'], true, true)}
-            ${renderDrawerField('App Name', node.AppName)}
-          </div>
+          const extraFieldsHtml = state.pages.nodes.extraColumns.length > 0
+            ? `<div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+                 <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Additional Columns</h4>
+                 ${state.pages.nodes.extraColumns.map(c => renderDetailRow(c, row[c], false, true)).join('')}
+               </div>`
+            : '';
 
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-500"></i> Location
-            </h4>
-            ${renderDrawerField('Site', node.Site, true)}
-            ${renderDrawerField('TaskUs Site', node.TaskUs_Site)}
-            ${renderDrawerField('City', node.City)}
-            ${renderDrawerField('Country', node.Country)}
-            ${renderDrawerField('Region', node.Region)}
-            ${renderDrawerField('Region Site Code', node.RegionSIteCode)}
-          </div>
-
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-purple-500"></i> Management
-            </h4>
-            ${renderDrawerField('App Owner', node.AppOwner)}
-            ${renderDrawerField('Managed By', node.ManagedBy)}
-          </div>
-        `;
-
-        lucide.createIcons({ nodes: [content] });
-        bindDrawerCopyButtons(content);
-
-        const crossBtn = document.getElementById('btnCrossToSwitches');
-        if (crossBtn) {
-          crossBtn.addEventListener('click', () => {
-            closeDrawer();
-            const query = node.Caption || node['IP Address'];
-            switchPage('switches');
-            state.pages.switches.search = query;
-            document.getElementById('switchesSearch').value = query;
-            document.getElementById('switchesClearSearch').classList.remove('hidden');
-            state.pages.switches.pagination.page = 1;
-            applySwitchesAndRender();
-            showToast(`Filtered Switch MAC & Serial to "${query}"`, 'info');
-          });
-        }
-
-        showDrawer();
-      }
-
-      function openSwitchDetailsDrawer(sw) {
-        if (!sw) return;
-        state.drawerContext = { page: 'switches', record: sw };
-
-        const badge = document.getElementById('drawerBadge');
-        badge.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${getRoleBadgeClasses(sw.Role)}`;
-        badge.textContent = sw.Role || 'Standalone / Unknown';
-        document.getElementById('drawerSubMeta').textContent = sw['Switch Number']
-          ? `Switch #${sw['Switch Number']} of ${sw['Member Count'] || '?'}`
-          : (sw.Switch_Router_Type || 'Switch');
-        document.getElementById('drawerTitle').textContent = sw.Caption || 'Unnamed Switch';
-
-        renderDrawerQuickCopyBar([
-          { btnText: 'Copy Caption', toastLabel: 'Caption', value: sw.Caption },
-          { btnText: 'Copy IP', toastLabel: 'IP', value: sw['IP Address'] },
-          { btnText: 'Copy Serial', toastLabel: 'Serial', value: sw['Serial Number'] },
-          { btnText: 'Copy MAC', toastLabel: 'MAC', value: sw['Mac Address'] }
-        ]);
-
-        // MAC Address Formats Helper
-        const macVariants = formatMacVariants(sw['Mac Address']);
-        const macBlockHtml = macVariants ? `
-          ${renderDrawerField('Raw MAC', macVariants.raw, true, true)}
-          ${renderDrawerField('Colon Format', macVariants.colon, true, true)}
-          ${renderDrawerField('Hyphen Format', macVariants.hyphen, true, true)}
-          ${renderDrawerField('Cisco Dot Format', macVariants.cisco, true, true)}
-        ` : renderDrawerField('Mac Address', sw['Mac Address'] || '—', true, Boolean(sw['Mac Address']));
-
-        // Stack Members sharing same Caption or IP
-        const stackMembers = state.pages.switches.rows.filter(item =>
-          (sw.Caption && item.Caption === sw.Caption) ||
-          (sw['IP Address'] && item['IP Address'] === sw['IP Address'])
-        ).sort((a, b) => (parseInt(a['Switch Number'], 10) || 99) - (parseInt(b['Switch Number'], 10) || 99));
-
-        const stackHtml = stackMembers.length > 1 ? `
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
-              <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-500"></i> Stack Members (${stackMembers.length})
-            </h4>
-            <div class="space-y-2">
-              ${stackMembers.map((m, idx) => {
-                const isCurrent = m === sw;
-                return `
-                  <button type="button" data-stack-member-idx="${idx}" class="w-full text-left px-3 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
-                    isCurrent
-                      ? 'bg-indigo-600/10 border-indigo-500/40 ring-1 ring-indigo-500/30'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
-                  }">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2">
-                        <span class="font-mono text-xs font-bold text-slate-900 dark:text-white">SW #${escapeHtml(m['Switch Number'] || '?')}</span>
-                        <span class="inline-flex px-2 py-0.2 rounded-full text-[10px] font-semibold ${getRoleBadgeClasses(m.Role)}">${escapeHtml(m.Role || '—')}</span>
-                      </div>
-                      <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                        SN: ${escapeHtml(m['Serial Number'] || '—')} • MAC: ${escapeHtml(m['Mac Address'] || '—')}
-                      </div>
-                    </div>
-                    ${isCurrent ? '<span class="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400 shrink-0">Viewing</span>' : '<i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>'}
-                  </button>
-                `;
-              }).join('')}
+          contentEl.innerHTML = `
+            ${crossLinkHtml}
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Node Identity</h4>
+              ${renderDetailRow('Caption', row.Caption, true, true)}
+              ${renderDetailRow('IP Address', row['IP Address'], true, true)}
+              ${renderDetailRow('Node ID', row['Node ID'], true, true)}
+              ${renderDetailRow('Device Type', row.Device_Type)}
+              ${renderDetailRow('Switch / Router Type', row.Switch_Router_Type)}
             </div>
-          </div>
-        ` : '';
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Application &amp; Ownership</h4>
+              ${renderDetailRow('App Name', row.AppName)}
+              ${renderDetailRow('App Owner', row.AppOwner)}
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Location</h4>
+              ${renderDetailRow('Site', row.Site)}
+              ${renderDetailRow('TaskUs Site', row.TaskUs_Site)}
+              ${renderDetailRow('City', row.City)}
+              ${renderDetailRow('Country', row.Country)}
+            </div>
+            ${extraFieldsHtml}
+          `;
 
-        // Cross-page lookup in SW Nodes
-        const matchingNode = state.pages.nodes.rows.find(n =>
-          (sw.Caption && n.Caption && n.Caption.toLowerCase() === sw.Caption.toLowerCase()) ||
-          (sw['IP Address'] && n['IP Address'] && n['IP Address'] === sw['IP Address'])
-        );
+          const crossBtn = document.getElementById('btnCrossToSwitches');
+          if (crossBtn) {
+            crossBtn.addEventListener('click', () => {
+              closeDrawer();
+              switchPage('switches');
+              const term = row.Caption || row['IP Address'] || '';
+              state.pages.switches.search = term;
+              document.getElementById('switchesSearch').value = term;
+              document.getElementById('switchesClearSearch').classList.toggle('hidden', !term);
+              state.pages.switches.pagination.page = 1;
+              applySwitchesAndRender();
+            });
+          }
+        } else {
+          badgeEl.className = `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${getRoleBadgeClasses(row.Role)}`;
+          badgeEl.textContent = row.Role || 'Switch Member';
+          subMetaEl.textContent = `SW #${row['Switch Number'] || '—'} of ${row['Member Count'] || '—'}`;
+          quickBar.innerHTML =
+            makeQuickBtn('Caption', row.Caption) +
+            makeQuickBtn('IP', row['IP Address']) +
+            makeQuickBtn('Serial', row['Serial Number']) +
+            makeQuickBtn('MAC', row['Mac Address']);
 
-        const crossLinkHtml = matchingNode ? `
-          <button id="btnCrossToNodes" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-xs font-semibold transition-colors">
-            <span class="inline-flex items-center gap-2">
-              <i data-lucide="server" class="w-4 h-4"></i>
-              View in SW Nodes
-            </span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        ` : '';
+          const macVars = formatMacVariants(row['Mac Address']);
+          const stackMembers = state.pages.switches.rows
+            .filter(s => row.Caption && s.Caption && s.Caption.toLowerCase() === row.Caption.toLowerCase())
+            .sort((a, b) => Number(a['Switch Number'] || 0) - Number(b['Switch Number'] || 0));
 
-        const content = document.getElementById('drawerContent');
-        content.innerHTML = `
-          ${crossLinkHtml}
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="fingerprint" class="w-3.5 h-3.5 text-indigo-500"></i> Serial &amp; MAC Formats
-            </h4>
-            ${renderDrawerField('Serial Number', sw['Serial Number'], true, true)}
-            ${macBlockHtml}
-          </div>
+          const matchingNode = state.pages.nodes.rows.find(
+            n => (row.Caption && n.Caption && n.Caption.toLowerCase() === row.Caption.toLowerCase()) ||
+                 (row['IP Address'] && n['IP Address'] && n['IP Address'] === row['IP Address'])
+          );
 
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="cpu" class="w-3.5 h-3.5 text-emerald-500"></i> Hardware &amp; Stack Info
-            </h4>
-            ${renderDrawerField('Model', sw.Model, true)}
-            ${renderDrawerField('Machine Type', sw['Machine Type'])}
-            ${renderDrawerField('Switch / Router Type', sw.Switch_Router_Type)}
-            ${renderDrawerField('Switch Number', sw['Switch Number'], true)}
-            ${renderDrawerField('Member Count', sw['Member Count'], true)}
-            ${renderDrawerField('Role', sw.Role)}
-          </div>
+          const crossNodeHtml = matchingNode
+            ? `<div class="rounded-xl bg-blue-500/10 border border-blue-500/20 p-3.5 flex items-center justify-between gap-3">
+                 <div class="text-xs text-blue-800 dark:text-blue-200">
+                   <p class="font-semibold">Matching device found in SW Nodes</p>
+                   <p class="opacity-80 mt-0.5">${escapeHtml(matchingNode.City || '')}${matchingNode.Country ? ', ' + escapeHtml(matchingNode.Country) : ''} • Node ID ${escapeHtml(matchingNode['Node ID'] || '—')}</p>
+                 </div>
+                 <button type="button" id="btnCrossToNodes" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors">
+                   Inspect <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                 </button>
+               </div>`
+            : '';
 
-          <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-              <i data-lucide="network" class="w-3.5 h-3.5 text-blue-500"></i> Network Identity
-            </h4>
-            ${renderDrawerField('Caption', sw.Caption, true, true)}
-            ${renderDrawerField('IP Address', sw['IP Address'], true, true)}
-            ${renderDrawerField('Site', sw.Site, true)}
-          </div>
+          const stackHtml = stackMembers.length > 1
+            ? `<div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+                 <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Stack Members (${stackMembers.length})</h4>
+                 <div class="space-y-1.5">
+                   ${stackMembers.map((m, idx) => {
+                     const isCurrent = m['Serial Number'] === row['Serial Number'] && m['Switch Number'] === row['Switch Number'];
+                     return `
+                       <button type="button" class="stack-member-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs border transition-colors ${isCurrent ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-200'}" data-stack-idx="${idx}">
+                         <span class="font-mono font-semibold">SW #${escapeHtml(m['Switch Number'] || '—')} • ${escapeHtml(m['Serial Number'] || '—')}</span>
+                         <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isCurrent ? 'bg-white/20 text-white' : getRoleBadgeClasses(m.Role)}">${escapeHtml(m.Role || '—')}</span>
+                       </button>
+                     `;
+                   }).join('')}
+                 </div>
+               </div>`
+            : '';
 
-          ${stackHtml}
-        `;
+          const extraFieldsHtml = state.pages.switches.extraColumns.length > 0
+            ? `<div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+                 <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Additional Columns</h4>
+                 ${state.pages.switches.extraColumns.map(c => renderDetailRow(c, row[c], false, true)).join('')}
+               </div>`
+            : '';
 
-        lucide.createIcons({ nodes: [content] });
-        bindDrawerCopyButtons(content);
+          contentEl.innerHTML = `
+            ${crossNodeHtml}
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Hardware &amp; Stack Info</h4>
+              ${renderDetailRow('Site', row.Site)}
+              ${renderDetailRow('Caption', row.Caption, true, true)}
+              ${renderDetailRow('IP Address', row['IP Address'], true, true)}
+              ${renderDetailRow('Switch Number', row['Switch Number'], true)}
+              ${renderDetailRow('Member Count', row['Member Count'], true)}
+              ${renderDetailRow('Role', row.Role)}
+              ${renderDetailRow('Serial Number', row['Serial Number'], true, true)}
+              ${renderDetailRow('Model', row.Model, true)}
+              ${renderDetailRow('Machine Type', row['Machine Type'])}
+            </div>
+            <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4">
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">MAC Address Formats</h4>
+              ${renderDetailRow('Colon (IEEE)', macVars.colon, true, true)}
+              ${renderDetailRow('Hyphen (Windows)', macVars.hyphen, true, true)}
+              ${renderDetailRow('Cisco Dot', macVars.dot, true, true)}
+              ${renderDetailRow('Raw Hex', macVars.raw, true, true)}
+            </div>
+            ${stackHtml}
+            ${extraFieldsHtml}
+          `;
 
-        // Bind stack member switcher
-        content.querySelectorAll('[data-stack-member-idx]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = parseInt(btn.getAttribute('data-stack-member-idx'), 10);
-            openSwitchDetailsDrawer(stackMembers[idx]);
-          });
-        });
+          const crossNodeBtn = document.getElementById('btnCrossToNodes');
+          if (crossNodeBtn && matchingNode) {
+            crossNodeBtn.addEventListener('click', () => {
+              switchPage('nodes');
+              openDrawer('nodes', matchingNode);
+            });
+          }
 
-        const crossBtn = document.getElementById('btnCrossToNodes');
-        if (crossBtn) {
-          crossBtn.addEventListener('click', () => {
-            closeDrawer();
-            const query = sw.Caption || sw['IP Address'];
-            switchPage('nodes');
-            state.pages.nodes.search = query;
-            document.getElementById('nodesSearch').value = query;
-            document.getElementById('nodesClearSearch').classList.remove('hidden');
-            state.pages.nodes.pagination.page = 1;
-            applyNodesAndRender();
-            showToast(`Filtered SW Nodes to "${query}"`, 'info');
+          contentEl.querySelectorAll('.stack-member-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = stackMembers[Number(btn.dataset.stackIdx)];
+              if (target) openDrawer('switches', target);
+            });
           });
         }
 
-        showDrawer();
-      }
-
-      function bindDrawerCopyButtons(container) {
-        container.querySelectorAll('[data-drawer-copy]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const val = btn.getAttribute('data-drawer-copy');
-            const lbl = btn.getAttribute('data-copy-label') || 'Value';
-            copyToClipboard(val, `Copied ${lbl}: ${val}`, btn);
-          });
-        });
-      }
-
-      function showDrawer() {
-        document.getElementById('drawerOverlay').classList.remove('hidden');
-        document.getElementById('detailsDrawer').classList.remove('translate-x-full');
+        const overlay = document.getElementById('drawerOverlay');
+        const drawer = document.getElementById('detailsDrawer');
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+        lucide.createIcons({ nodes: [drawer] });
       }
 
       function closeDrawer() {
-        document.getElementById('drawerOverlay').classList.add('hidden');
-        document.getElementById('detailsDrawer').classList.add('translate-x-full');
+        const overlay = document.getElementById('drawerOverlay');
+        const drawer = document.getElementById('detailsDrawer');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 250);
+      }
+
+      function copyDrawerSummary() {
+        if (!state.drawerContext) return;
+        const { pageKey, row } = state.drawerContext;
+        const lines = pageKey === 'nodes'
+          ? [
+              `Caption: ${row.Caption || 'N/A'}`,
+              `IP Address: ${row['IP Address'] || 'N/A'}`,
+              `Node ID: ${row['Node ID'] || 'N/A'}`,
+              `Site: ${row.Site || 'N/A'} (${row.TaskUs_Site || 'N/A'})`,
+              `Device Type: ${row.Device_Type || 'N/A'}`,
+              `App Name: ${row.AppName || 'N/A'}`,
+              `App Owner: ${row.AppOwner || 'N/A'}`,
+              `Location: ${[row.City, row.Country].filter(Boolean).join(', ') || 'N/A'}`
+            ]
+          : [
+              `Caption: ${row.Caption || 'N/A'}`,
+              `IP Address: ${row['IP Address'] || 'N/A'}`,
+              `Site: ${row.Site || 'N/A'}`,
+              `Switch #: ${row['Switch Number'] || 'N/A'} / ${row['Member Count'] || 'N/A'} (${row.Role || 'N/A'})`,
+              `Serial Number: ${row['Serial Number'] || 'N/A'}`,
+              `MAC Address: ${row['Mac Address'] || 'N/A'}`,
+              `Model: ${row.Model || 'N/A'}`,
+              `Machine Type: ${row['Machine Type'] || 'N/A'}`
+            ];
+        copyToClipboard(lines.join('\n'), 'Summary');
       }
 
       // =========================================================================
-      // 9. STRICT PASSWORD MODAL WORKFLOW
+      // 11. UPLOAD & HISTORY MODALS (WITH 5-SLOT ROLLING PERSISTENCE)
       // =========================================================================
-      function requirePasswordFor(action) {
-        state.pendingAuthAction = action;
-        const modal = document.getElementById('passwordModal');
-        const subtitle = document.getElementById('passwordModalSubtitle');
-        const input = document.getElementById('passwordInput');
-        const errEl = document.getElementById('passwordError');
-        const pageLabel = state.pages[action.pageKey].label;
-
-        if (action.type === 'upload') {
-          subtitle.textContent = `Authorize Database Upload — ${pageLabel}`;
-        } else if (action.type === 'loadHistory' || action.type === 'loadGithubHistory') {
-          subtitle.textContent = `Authorize History Restore — "${action.fileName}"`;
-        }
-
-        input.value = '';
-        input.type = 'password';
-        document.getElementById('eyeIconShow').classList.remove('hidden');
-        document.getElementById('eyeIconHide').classList.add('hidden');
-        errEl.classList.add('hidden');
-
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        setTimeout(() => input.focus(), 50);
-      }
-
-      function closePasswordModal() {
-        const modal = document.getElementById('passwordModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        state.pendingAuthAction = null;
-      }
-
-      async function handlePasswordSubmit(e) {
-        e.preventDefault();
-        const input = document.getElementById('passwordInput');
-        const errEl = document.getElementById('passwordError');
-        const card = document.getElementById('passwordModalCard');
-
-        if (input.value !== NOC_PASSWORD) {
-          errEl.classList.remove('hidden');
-          card.classList.remove('animate-shake');
-          void card.offsetWidth;
-          card.classList.add('animate-shake');
-          input.select();
-          return;
-        }
-
-        const action = state.pendingAuthAction;
-        closePasswordModal();
-        if (!action) return;
-
-        if (action.type === 'upload') {
-          openUploadModal(action.pageKey, 'local');
-        } else if (action.type === 'loadHistory') {
-          const p = state.pages[action.pageKey];
-          const target = p.history.find(h => h.id === action.id);
-          if (target) {
-            syncDatasetToPage(action.pageKey, target, false, 'local');
-            await Storage.savePage(action.pageKey, p.history, target.id);
-            closeHistoryModal();
-            showToast(`Restored local "${target.fileName}" (${target.rowCount.toLocaleString()} records)`, 'success');
-          }
-        } else if (action.type === 'loadGithubHistory') {
-          const p = state.pages[action.pageKey];
-          const entry = p.githubHistory.find(h => h.id === action.id);
-          if (entry) {
-            try {
-              showToast(`Fetching "${entry.file}" from GitHub /data...`, 'info');
-              const dataset = await fetchGithubExcel(entry.file, action.pageKey, entry);
-              syncDatasetToPage(action.pageKey, dataset, false, 'github');
-              closeHistoryModal();
-              showToast(`Loaded GitHub "${entry.label}" (${dataset.rowCount.toLocaleString()} records)`, 'success');
-            } catch (err) {
-              showToast(`Failed to load "${entry.file}": ${err.message}`, 'error');
-            }
-          }
-        }
-      }
-
-      // =========================================================================
-      // 10. UPLOAD MODAL & HISTORY MODAL (SCOPED TO ACTIVE PAGE)
-      // =========================================================================
-      function switchUploadModalTab(tab) {
+      function setUploadModalTab(tab) {
         const isLocal = tab === 'local';
-        document.getElementById('panelUploadLocal').classList.toggle('hidden', !isLocal);
-        document.getElementById('panelUploadGithub').classList.toggle('hidden', isLocal);
+        const btnLocal = document.getElementById('tabUploadLocal');
+        const btnGh = document.getElementById('tabUploadGithub');
+        const panelLocal = document.getElementById('panelUploadLocal');
+        const panelGh = document.getElementById('panelUploadGithub');
 
-        const activeCls = 'flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-xs transition-all';
-        const inactiveCls = 'flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all';
+        panelLocal.classList.toggle('hidden', !isLocal);
+        panelGh.classList.toggle('hidden', isLocal);
 
-        document.getElementById('tabUploadLocal').className = isLocal ? activeCls : inactiveCls;
-        document.getElementById('tabUploadGithub').className = !isLocal ? activeCls : inactiveCls;
+        const activeCls = ['bg-white', 'dark:bg-slate-800', 'text-blue-600', 'dark:text-blue-400', 'shadow-xs'];
+        const idleCls = ['text-slate-600', 'dark:text-slate-400'];
+
+        if (isLocal) {
+          btnLocal.classList.add(...activeCls);
+          btnLocal.classList.remove(...idleCls);
+          btnGh.classList.remove(...activeCls);
+          btnGh.classList.add(...idleCls);
+        } else {
+          btnGh.classList.add(...activeCls);
+          btnGh.classList.remove(...idleCls);
+          btnLocal.classList.remove(...activeCls);
+          btnLocal.classList.add(...idleCls);
+        }
       }
 
-      function openUploadModal(pageKey, initialTab = 'local') {
-        const p = state.pages[pageKey];
-        document.getElementById('uploadModalTitle').textContent = `Database Manager — ${p.label}`;
-        document.getElementById('uploadExpectedHint').textContent = `Supports .xlsx, .xls, and .csv (e.g. ${p.defaultFileHint})`;
-        document.getElementById('uploadStatus').classList.add('hidden');
+      function openUploadModal(defaultTab = 'local') {
+        const p = state.pages[state.activePage];
+        document.getElementById('uploadModalTitle').textContent = `Upload ${p.label} Database`;
+        document.getElementById('uploadExpectedHint').textContent = `Expected format: ${p.defaultFileHint} (.xlsx, .xls, .csv)`;
+        const statusEl = document.getElementById('uploadStatus');
+        statusEl.classList.add('hidden');
         document.getElementById('fileInput').value = '';
-        switchUploadModalTab(initialTab);
+        setUploadModalTab(defaultTab);
+
         const modal = document.getElementById('uploadModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-      }
-
-      function downloadSampleManifest() {
-        const sample = {
-          nodes: [
-            { file: 'Report_SW_Nodes.xlsx', label: 'Latest SW Nodes', date: new Date().toISOString().slice(0, 10) }
-          ],
-          switches: [
-            { file: 'Report_Switches_Mac_Address.xlsx', label: 'Latest Switch MACs', date: new Date().toISOString().slice(0, 10) }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'manifest.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Downloaded sample manifest.json', 'success');
+        lucide.createIcons({ nodes: [modal] });
       }
 
       function closeUploadModal() {
@@ -2083,40 +1829,48 @@
         modal.classList.remove('flex');
       }
 
-      async function handleFileSelected(file) {
+      async function handleFileUpload(file) {
         if (!file) return;
         const pageKey = state.activePage;
         const p = state.pages[pageKey];
         const statusEl = document.getElementById('uploadStatus');
 
-        if (!/\.(xlsx|xls|csv)$/i.test(file.name)) {
-          statusEl.className = 'rounded-xl p-3.5 text-xs flex items-center gap-3 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
-          statusEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i><span>Invalid file type. Please select an .xlsx, .xls, or .csv file.</span>`;
-          lucide.createIcons({ nodes: [statusEl] });
-          return;
-        }
-
-        statusEl.className = 'rounded-xl p-3.5 text-xs flex items-center gap-3 bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20';
-        statusEl.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 shrink-0 animate-spin"></i><span>Parsing <strong>${escapeHtml(file.name)}</strong> for ${escapeHtml(p.label)}...</span>`;
+        statusEl.className = 'rounded-xl p-3.5 text-xs flex items-center gap-3 bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20';
+        statusEl.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin shrink-0"></i><span>Parsing <strong>${escapeHtml(file.name)}</strong>...</span>`;
+        statusEl.classList.remove('hidden');
         lucide.createIcons({ nodes: [statusEl] });
 
         try {
-          const buffer = await file.arrayBuffer();
-          const dataset = parseWorkbookForPage(buffer, file.name, pageKey);
+          const buf = await file.arrayBuffer();
+          const parsed = parseSpreadsheetBuffer(buf, pageKey);
 
-          p.history.unshift(dataset);
-          if (p.history.length > MAX_HISTORY_SLOTS) {
-            p.history = p.history.slice(0, MAX_HISTORY_SLOTS);
-          }
+          const entry = {
+            id: `db_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            fileName: file.name,
+            uploadedAt: new Date().toISOString(),
+            recordCount: parsed.rows.length,
+            rows: parsed.rows,
+            extraColumns: parsed.extraColumns
+          };
 
-          syncDatasetToPage(pageKey, dataset, false);
-          await Storage.savePage(pageKey, p.history, dataset.id);
+          p.history = [entry, ...p.history].slice(0, MAX_HISTORY_SLOTS);
+          p.rows = parsed.rows;
+          p.extraColumns = parsed.extraColumns;
+          p.activeId = entry.id;
+          p.activeMeta = {
+            fileName: entry.fileName,
+            uploadedAt: entry.uploadedAt,
+            isStarter: false,
+            source: 'local'
+          };
+          p.pagination.page = 1;
 
+          await savePageStorage(pageKey, { activeId: p.activeId, history: p.history });
+          refreshAllPages();
           closeUploadModal();
-          showToast(`Synced "${dataset.fileName}" — ${dataset.rowCount.toLocaleString()} records loaded!`, 'success');
+          showToast(`Synced ${parsed.rows.length.toLocaleString()} records from ${file.name}`, 'success');
         } catch (err) {
-          console.error(err);
-          statusEl.className = 'rounded-xl p-3.5 text-xs flex items-center gap-3 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+          statusEl.className = 'rounded-xl p-3.5 text-xs flex items-center gap-3 bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20';
           statusEl.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(err.message || 'Failed to parse file.')}</span>`;
           lucide.createIcons({ nodes: [statusEl] });
         }
@@ -2125,12 +1879,12 @@
       function openHistoryModal() {
         const pageKey = state.activePage;
         const p = state.pages[pageKey];
-        document.getElementById('historyModalTitle').textContent = `Upload History — ${p.label}`;
-        document.getElementById('storageEngineLabel').textContent = state.storageEngine;
-        renderHistoryList(pageKey);
+        document.getElementById('historyModalTitle').textContent = `${p.label} — Database History`;
+        renderHistoryList();
         const modal = document.getElementById('historyModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        lucide.createIcons({ nodes: [modal] });
       }
 
       function closeHistoryModal() {
@@ -2139,253 +1893,417 @@
         modal.classList.remove('flex');
       }
 
-      function renderHistoryList(pageKey) {
+      function renderHistoryList() {
+        const pageKey = state.activePage;
         const p = state.pages[pageKey];
-        const container = document.getElementById('historyList');
-        const hasGithub = p.githubHistory.length > 0;
-        const hasLocal = p.history.length > 0;
-
-        if (!hasGithub && !hasLocal) {
-          container.innerHTML = `
-            <div class="py-10 text-center">
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
-                <i data-lucide="database-backup" class="w-6 h-6"></i>
-              </div>
-              <h4 class="text-sm font-semibold text-slate-900 dark:text-white">No uploaded databases for ${escapeHtml(p.label)}</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Upload an Excel/CSV file locally or add entries to <code class="font-mono">/data/manifest.json</code> on GitHub.</p>
-            </div>
-          `;
-          lucide.createIcons({ nodes: [container] });
-          return;
-        }
+        const listEl = document.getElementById('historyList');
 
         let html = '';
 
-        if (hasGithub) {
-          html += `<div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-1"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i> GitHub /data Manifest (${p.githubHistory.length}/${MAX_HISTORY_SLOTS})</div>`;
-          html += p.githubHistory.map((item, idx) => {
-            const isActive = item.id === p.activeId;
-            return `
-              <div class="rounded-2xl p-4 border ${
-                isActive
-                  ? 'bg-emerald-50/60 dark:bg-emerald-950/25 border-emerald-300 dark:border-emerald-800'
-                  : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800'
-              } flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-mono font-bold text-slate-400">#${idx + 1}</span>
-                    <span class="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-[260px] sm:max-w-xs" title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</span>
-                    ${isActive ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">Active</span>` : ''}
-                  </div>
-                  <div class="flex items-center gap-3 mt-1.5 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
-                    <span class="font-mono text-[11px]">/data/${escapeHtml(item.file)}</span>
-                    ${item.date ? `<span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${escapeHtml(item.date)}</span>` : ''}
-                  </div>
+        // GitHub /data manifest history (if present)
+        if (p.githubHistory.length > 0) {
+          html += `<div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">GitHub /data History (${p.githubHistory.length}/5)</div>`;
+          html += p.githubHistory.map(h => `
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(h.fileName)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">GitHub /data</span>
                 </div>
-                <div class="shrink-0">
-                  ${isActive ? `
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10">
-                      <i data-lucide="check" class="w-3.5 h-3.5"></i> Synced
-                    </span>
-                  ` : `
-                    <button type="button" data-load-gh-id="${escapeHtml(item.id)}" data-load-name="${escapeHtml(item.label)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
-                      <i data-lucide="lock" class="w-3.5 h-3.5"></i> Load
-                    </button>
-                  `}
-                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${formatDateTime(h.uploadedAt)}${h.recordCount ? ` • ${Number(h.recordCount).toLocaleString()} records` : ''}</p>
               </div>
-            `;
-          }).join('');
+              <button type="button" class="btn-load-gh-history shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors" data-gh-id="${escapeHtml(h.id)}">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                Load
+              </button>
+            </div>
+          `).join('');
         }
 
-        if (hasLocal) {
-          html += `<div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 ${hasGithub ? 'mt-4' : ''} mb-1"><i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Local Browser Uploads (${p.history.length}/${MAX_HISTORY_SLOTS})</div>`;
+        // Local 5-slot history
+        html += `<div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ${p.githubHistory.length > 0 ? 'pt-2' : ''}">Local Browser Uploads (${p.history.length}/5)</div>`;
+
+        if (p.history.length === 0) {
+          html += `
+            <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+              <p class="text-sm font-medium text-slate-700 dark:text-slate-300">No uploaded databases in local history yet</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Upload an Excel or CSV file to automatically store up to 5 recent versions here.</p>
+            </div>
+          `;
+        } else {
           html += p.history.map((item, idx) => {
-            const isActive = item.id === p.activeId;
+            const isActive = p.activeId === item.id;
             return `
-              <div class="rounded-2xl p-4 border ${
-                isActive
-                  ? 'bg-blue-50/60 dark:bg-blue-950/25 border-blue-300 dark:border-blue-800'
-                  : 'bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800'
-              } flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="rounded-xl border ${isActive ? 'border-blue-500/50 bg-blue-500/5' : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50'} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-mono font-bold text-slate-400">#${idx + 1}</span>
-                    <span class="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-[260px] sm:max-w-xs" title="${escapeHtml(item.fileName)}">${escapeHtml(item.fileName)}</span>
-                    ${isActive ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">Active</span>` : ''}
+                    <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${idx + 1}</span>
+                    <span class="font-semibold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(item.fileName)}</span>
+                    ${isActive ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-600 text-white">Active</span>' : ''}
                   </div>
-                  <div class="flex items-center gap-3 mt-1.5 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
-                    <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${escapeHtml(formatDateTime(item.uploadedAt))}</span>
-                    <span class="inline-flex items-center gap-1"><i data-lucide="database" class="w-3.5 h-3.5"></i> ${item.rowCount.toLocaleString()} records</span>
-                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${formatDateTime(item.uploadedAt)} • ${Number(item.recordCount || item.rows.length).toLocaleString()} records</p>
                 </div>
-                <div class="shrink-0">
-                  ${isActive ? `
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/10">
-                      <i data-lucide="check" class="w-3.5 h-3.5"></i> Synced
-                    </span>
-                  ` : `
-                    <button type="button" data-load-id="${escapeHtml(item.id)}" data-load-name="${escapeHtml(item.fileName)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
-                      <i data-lucide="lock" class="w-3.5 h-3.5"></i> Load
+                <div class="flex items-center gap-2 shrink-0">
+                  ${!isActive ? `
+                    <button type="button" class="btn-load-history inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors" data-id="${escapeHtml(item.id)}">
+                      <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                      Load
                     </button>
-                  `}
+                  ` : ''}
+                  <button type="button" class="btn-delete-history p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition-colors" data-id="${escapeHtml(item.id)}" title="Delete from history">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
                 </div>
               </div>
             `;
           }).join('');
         }
 
-        container.innerHTML = html;
-        lucide.createIcons({ nodes: [container] });
+        listEl.innerHTML = html;
+        lucide.createIcons({ nodes: [listEl] });
 
-        container.querySelectorAll('[data-load-gh-id]').forEach(btn => {
+        listEl.querySelectorAll('.btn-load-history').forEach(btn => {
           btn.addEventListener('click', () => {
-            requirePasswordFor({
-              type: 'loadGithubHistory',
-              pageKey,
-              id: btn.getAttribute('data-load-gh-id'),
-              fileName: btn.getAttribute('data-load-name')
-            });
+            const id = btn.dataset.id;
+            requirePassword('Verify password to load historical database', () => loadHistoryEntry(pageKey, id));
           });
         });
 
-        container.querySelectorAll('[data-load-id]').forEach(btn => {
+        listEl.querySelectorAll('.btn-load-gh-history').forEach(btn => {
           btn.addEventListener('click', () => {
-            requirePasswordFor({
-              type: 'loadHistory',
-              pageKey,
-              id: btn.getAttribute('data-load-id'),
-              fileName: btn.getAttribute('data-load-name')
-            });
+            const ghId = btn.dataset.ghId;
+            requirePassword('Verify password to load GitHub /data history', () => loadGithubHistoryEntry(pageKey, ghId));
+          });
+        });
+
+        listEl.querySelectorAll('.btn-delete-history').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            deleteHistoryEntry(pageKey, id);
           });
         });
       }
 
-      // =========================================================================
-      // 11. CSV EXPORT
-      // =========================================================================
-      function exportCsvForPage(pageKey) {
+      async function loadHistoryEntry(pageKey, id) {
         const p = state.pages[pageKey];
-        if (p.filtered.length === 0) {
-          showToast('No matching rows to export.', 'error');
+        const entry = p.history.find(h => h.id === id);
+        if (!entry) return;
+
+        p.rows = entry.rows;
+        p.extraColumns = entry.extraColumns || [];
+        p.activeId = entry.id;
+        p.activeMeta = {
+          fileName: entry.fileName,
+          uploadedAt: entry.uploadedAt,
+          isStarter: false,
+          source: 'local'
+        };
+        p.pagination.page = 1;
+
+        await savePageStorage(pageKey, { activeId: p.activeId, history: p.history });
+        refreshAllPages();
+        closeHistoryModal();
+        showToast(`Loaded "${entry.fileName}" (${entry.rows.length.toLocaleString()} records)`, 'success');
+      }
+
+      async function loadGithubHistoryEntry(pageKey, ghId) {
+        const p = state.pages[pageKey];
+        const entry = p.githubHistory.find(h => h.id === ghId);
+        if (!entry) return;
+
+        try {
+          const res = await fetch(`${entry.fileUrl}?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const buf = await res.arrayBuffer();
+          const parsed = parseSpreadsheetBuffer(buf, pageKey);
+          p.rows = parsed.rows;
+          p.extraColumns = parsed.extraColumns;
+          p.activeId = entry.id;
+          p.activeMeta = {
+            fileName: entry.fileName,
+            uploadedAt: entry.uploadedAt,
+            isStarter: false,
+            source: 'github'
+          };
+          p.pagination.page = 1;
+          refreshAllPages();
+          closeHistoryModal();
+          showToast(`Loaded GitHub archive "${entry.fileName}"`, 'success');
+        } catch (err) {
+          showToast(`Failed to load GitHub file: ${err.message}`, 'error');
+        }
+      }
+
+      async function deleteHistoryEntry(pageKey, id) {
+        const p = state.pages[pageKey];
+        p.history = p.history.filter(h => h.id !== id);
+        if (p.activeId === id) {
+          if (p.history.length > 0) {
+            const next = p.history[0];
+            p.rows = next.rows;
+            p.extraColumns = next.extraColumns || [];
+            p.activeId = next.id;
+            p.activeMeta = { fileName: next.fileName, uploadedAt: next.uploadedAt, isStarter: false, source: 'local' };
+          } else {
+            p.rows = (pageKey === 'nodes' ? DEFAULT_NODES_DATA : DEFAULT_SWITCHES_DATA).slice();
+            p.extraColumns = [];
+            p.activeId = null;
+            p.activeMeta = { fileName: `Starter Sample (${p.defaultFileHint})`, uploadedAt: null, isStarter: true, source: 'demo' };
+          }
+        }
+        await savePageStorage(pageKey, { activeId: p.activeId, history: p.history });
+        refreshAllPages();
+        renderHistoryList();
+        showToast('Removed entry from local history', 'info');
+      }
+
+      // =========================================================================
+      // 12. CSV EXPORT, PAGE SWITCHING & HEADER SYNC
+      // =========================================================================
+      function exportFilteredCsv(pageKey) {
+        const p = state.pages[pageKey];
+        if (!p.filtered.length) {
+          showToast('No matching rows to export.', 'warning');
           return;
         }
-        const baseCols = pageKey === 'nodes' ? NODES_COLUMNS : SWITCHES_COLUMNS;
-        const headers = [...baseCols, ...p.extraColumns];
-        const esc = v => {
-          const s = String(v ?? '');
-          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-        };
-        const csv = [
-          headers.map(esc).join(','),
-          ...p.filtered.map(r => headers.map(h => esc(r[h])).join(','))
-        ].join('\n');
-
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const cols = (pageKey === 'nodes' ? NODES_COLUMNS : SWITCHES_COLUMNS).concat(p.extraColumns);
+        const csvLines = [
+          cols.map(c => `"${String(c).replace(/"/g, '""')}"`).join(','),
+          ...p.filtered.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))
+        ];
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${pageKey === 'nodes' ? 'SW_Nodes' : 'Switch_MAC_Serial'}_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = `${pageKey === 'nodes' ? 'SW_Nodes' : 'Switch_MAC_Serial'}_Export_${new Date().toISOString().slice(0, 10)}.csv`;
         document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
+        a.remove();
         URL.revokeObjectURL(url);
-        showToast(`Exported ${p.filtered.length.toLocaleString()} records to CSV`, 'success');
+        showToast(`Exported ${p.filtered.length.toLocaleString()} rows to CSV`, 'success');
+      }
+
+      function switchPage(pageKey) {
+        state.activePage = pageKey;
+        const isNodes = pageKey === 'nodes';
+
+        document.getElementById('pageNodes').classList.toggle('hidden', !isNodes);
+        document.getElementById('pageSwitches').classList.toggle('hidden', isNodes);
+
+        const tabNodes = document.getElementById('tabNodes');
+        const tabSwitches = document.getElementById('tabSwitches');
+        const activeClasses = ['bg-white', 'dark:bg-slate-800', 'text-blue-600', 'dark:text-blue-400', 'shadow-sm'];
+        const idleClasses = ['text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-slate-200'];
+
+        if (isNodes) {
+          tabNodes.classList.add(...activeClasses);
+          tabNodes.classList.remove(...idleClasses);
+          tabSwitches.classList.remove(...activeClasses);
+          tabSwitches.classList.add(...idleClasses);
+        } else {
+          tabSwitches.classList.add(...activeClasses);
+          tabSwitches.classList.remove(...idleClasses);
+          tabNodes.classList.remove(...activeClasses);
+          tabNodes.classList.add(...idleClasses);
+        }
+
+        updateHeaderControls();
+      }
+
+      function updateHeaderControls() {
+        const p = state.pages[state.activePage];
+        const pill = document.getElementById('activeDbPill');
+        const badge = document.getElementById('historyCountBadge');
+        const starterNotice = document.getElementById('starterNotice');
+        const starterText = document.getElementById('starterNoticeText');
+
+        const sourceBadge = p.activeMeta.source === 'github'
+          ? '<span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold text-[10px]">GitHub /data</span>'
+          : p.activeMeta.source === 'local'
+            ? '<span class="px-1.5 py-0.5 rounded-md bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold text-[10px]">Local</span>'
+            : '<span class="px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold text-[10px]">Demo</span>';
+
+        pill.innerHTML = `${sourceBadge}<span class="truncate max-w-[180px] sm:max-w-[240px] font-medium" title="${escapeHtml(p.activeMeta.fileName)}">${escapeHtml(p.activeMeta.fileName)}</span>`;
+        badge.textContent = `(${p.history.length}/${MAX_HISTORY_SLOTS})`;
+
+        if (p.activeMeta.isStarter) {
+          starterText.innerHTML = `Currently viewing built-in <strong>${escapeHtml(p.label)}</strong> starter sample (${p.rows.length} rows). Upload <strong>${escapeHtml(p.defaultFileHint)}</strong> or configure GitHub <code>/data</code> sync to load your full database.`;
+          starterNotice.classList.remove('hidden');
+        } else {
+          starterNotice.classList.add('hidden');
+        }
+      }
+
+      function refreshAllPages() {
+        populateNodesDropdowns();
+        applyNodesAndRender();
+        populateSwitchesDropdowns();
+        applySwitchesAndRender();
+        updateHeaderControls();
       }
 
       // =========================================================================
-      // 12. EVENT BINDING & INITIALIZATION
+      // 13. EVENT BINDINGS
       // =========================================================================
       function bindEvents() {
-        // Theme toggle
-        document.getElementById('btnThemeToggle').addEventListener('click', () => {
-          const isDark = document.documentElement.classList.toggle('dark');
-          localStorage.setItem('noc_explorer_theme', isDark ? 'dark' : 'light');
-        });
-
-        // Page switcher tabs
+        // Page Tabs
         document.getElementById('tabNodes').addEventListener('click', () => switchPage('nodes'));
         document.getElementById('tabSwitches').addEventListener('click', () => switchPage('switches'));
 
-        // Upload & History triggers (context-aware to activePage)
-        document.getElementById('btnUpload').addEventListener('click', () => requirePasswordFor({ type: 'upload', pageKey: state.activePage }));
-        document.getElementById('btnStarterUpload').addEventListener('click', () => requirePasswordFor({ type: 'upload', pageKey: state.activePage }));
-        document.getElementById('btnHistory').addEventListener('click', openHistoryModal);
-        document.getElementById('btnSyncNow').addEventListener('click', () => syncFromGithubData(false));
-        document.getElementById('btnGithubInfo').addEventListener('click', () => openUploadModal(state.activePage, 'github'));
-        document.getElementById('tabUploadLocal').addEventListener('click', () => switchUploadModalTab('local'));
-        document.getElementById('tabUploadGithub').addEventListener('click', () => switchUploadModalTab('github'));
-        document.getElementById('btnDownloadManifest').addEventListener('click', downloadSampleManifest);
-        document.getElementById('btnSyncFromGuide').addEventListener('click', async () => {
-          closeUploadModal();
-          await syncFromGithubData(false);
+        // Theme Toggle
+        document.getElementById('btnThemeToggle').addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('noc_theme', isDark ? 'dark' : 'light');
         });
 
-        // Upload Modal
+        // Header Actions
+        document.getElementById('btnSyncNow').addEventListener('click', () => syncFromGithubData(false));
+        document.getElementById('btnGithubInfo').addEventListener('click', () => openUploadModal('github'));
+        document.getElementById('btnHistory').addEventListener('click', openHistoryModal);
+        document.getElementById('btnUpload').addEventListener('click', () => {
+          requirePassword(`Verify password to upload ${state.pages[state.activePage].label} database`, () => openUploadModal('local'));
+        });
+        document.getElementById('btnStarterUpload').addEventListener('click', () => {
+          requirePassword(`Verify password to upload ${state.pages[state.activePage].label} database`, () => openUploadModal('local'));
+        });
+
+        // Password Modal
+        document.getElementById('btnClosePasswordModal').addEventListener('click', closePasswordModal);
+        document.getElementById('btnCancelPassword').addEventListener('click', closePasswordModal);
+        document.getElementById('btnTogglePasswordVis').addEventListener('click', () => {
+          const inp = document.getElementById('passwordInput');
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          document.getElementById('eyeIconShow').classList.toggle('hidden', show);
+          document.getElementById('eyeIconHide').classList.toggle('hidden', !show);
+        });
+        document.getElementById('passwordForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('passwordInput').value;
+          if (val === NOC_PASSWORD) {
+            const action = state.pendingAuthAction;
+            closePasswordModal();
+            if (typeof action === 'function') action();
+          } else {
+            document.getElementById('passwordError').classList.remove('hidden');
+            const card = document.getElementById('passwordModalCard');
+            card.classList.remove('animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-shake');
+            document.getElementById('passwordInput').select();
+          }
+        });
+
+        // Upload Modal & Drag/Drop
         document.getElementById('btnCloseUploadModal').addEventListener('click', closeUploadModal);
+        document.getElementById('tabUploadLocal').addEventListener('click', () => setUploadModalTab('local'));
+        document.getElementById('tabUploadGithub').addEventListener('click', () => setUploadModalTab('github'));
+        document.getElementById('btnDownloadManifest').addEventListener('click', downloadSampleManifest);
+        document.getElementById('btnSyncFromGuide').addEventListener('click', () => {
+          closeUploadModal();
+          syncFromGithubData(false);
+        });
+
         const dropZone = document.getElementById('dropZone');
         const fileInput = document.getElementById('fileInput');
-        document.getElementById('btnBrowseFile').addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+        document.getElementById('btnBrowseFile').addEventListener('click', (e) => {
+          e.stopPropagation();
+          fileInput.click();
+        });
         dropZone.addEventListener('click', () => fileInput.click());
-        fileInput.addEventListener('change', e => { if (e.target.files?.[0]) handleFileSelected(e.target.files[0]); });
-        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20'); });
-        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20'));
-        dropZone.addEventListener('drop', e => {
-          e.preventDefault();
-          dropZone.classList.remove('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
-          if (e.dataTransfer.files?.[0]) handleFileSelected(e.dataTransfer.files[0]);
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0]);
+        });
+        ['dragenter', 'dragover'].forEach(ev => {
+          dropZone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
+          });
+        });
+        ['dragleave', 'drop'].forEach(ev => {
+          dropZone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
+          });
+        });
+        dropZone.addEventListener('drop', (e) => {
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
         });
 
         // History Modal
         document.getElementById('btnCloseHistoryModal').addEventListener('click', closeHistoryModal);
         document.getElementById('btnCloseHistoryFooter').addEventListener('click', closeHistoryModal);
 
-        // Password Modal
-        document.getElementById('passwordForm').addEventListener('submit', handlePasswordSubmit);
-        document.getElementById('btnClosePasswordModal').addEventListener('click', closePasswordModal);
-        document.getElementById('btnCancelPassword').addEventListener('click', closePasswordModal);
-        document.getElementById('btnTogglePasswordVis').addEventListener('click', () => {
-          const input = document.getElementById('passwordInput');
-          const isHidden = input.type === 'password';
-          input.type = isHidden ? 'text' : 'password';
-          document.getElementById('eyeIconShow').classList.toggle('hidden', isHidden);
-          document.getElementById('eyeIconHide').classList.toggle('hidden', !isHidden);
-        });
-
-        // Drawer
+        // Details Drawer
         document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
         document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
         document.getElementById('btnCloseDrawerFooter').addEventListener('click', closeDrawer);
-        document.getElementById('btnCopyDrawerSummary').addEventListener('click', () => {
-          if (!state.drawerContext) return;
-          const { page, record } = state.drawerContext;
-          const cols = page === 'nodes' ? NODES_COLUMNS : SWITCHES_COLUMNS;
-          const text = cols.map(c => `${c}: ${record[c] || '—'}`).join('\n');
-          copyToClipboard(text, 'Record summary copied to clipboard');
+        document.getElementById('btnCopyDrawerSummary').addEventListener('click', copyDrawerSummary);
+
+        // Delegated Drawer Copy Buttons
+        document.getElementById('detailsDrawer').addEventListener('click', (e) => {
+          const btn = e.target.closest('.drawer-copy-btn');
+          if (btn) {
+            e.stopPropagation();
+            copyToClipboard(btn.dataset.copyVal, btn.dataset.copyLabel, btn);
+          }
         });
 
-        // --- Nodes Search, Filters, Pagination ---
-        let nodesTimer = null;
+        // Delegated Table Row Inspect & Inline Copy
+        ['nodesTableBody', 'switchesTableBody'].forEach(tbodyId => {
+          document.getElementById(tbodyId).addEventListener('click', (e) => {
+            const copyBtn = e.target.closest('.inline-copy-btn');
+            if (copyBtn) {
+              e.stopPropagation();
+              copyToClipboard(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel, copyBtn);
+              return;
+            }
+            const rowEl = e.target.closest('tr[data-idx]');
+            if (rowEl) {
+              const pageKey = rowEl.dataset.page;
+              const idx = Number(rowEl.dataset.idx);
+              const row = state.pages[pageKey].filtered[idx];
+              if (row) openDrawer(pageKey, row);
+            }
+          });
+        });
+
+        // Sortable Table Headers
+        document.querySelectorAll('th.sortable').forEach(th => {
+          th.addEventListener('click', () => {
+            const pageKey = th.dataset.page;
+            const col = th.dataset.sort;
+            const p = state.pages[pageKey];
+            if (p.sort.column === col) {
+              p.sort.direction = p.sort.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+              p.sort.column = col;
+              p.sort.direction = 'asc';
+            }
+            if (pageKey === 'nodes') applyNodesAndRender();
+            else applySwitchesAndRender();
+          });
+        });
+
+        // SW Nodes Search & Filters
         const nodesSearch = document.getElementById('nodesSearch');
         const nodesClear = document.getElementById('nodesClearSearch');
-        nodesSearch.addEventListener('input', () => {
-          nodesClear.classList.toggle('hidden', !nodesSearch.value);
-          clearTimeout(nodesTimer);
-          nodesTimer = setTimeout(() => {
-            state.pages.nodes.search = nodesSearch.value;
-            state.pages.nodes.pagination.page = 1;
-            applyNodesAndRender();
-          }, 150);
-        });
-        nodesClear.addEventListener('click', () => {
-          nodesSearch.value = '';
-          nodesClear.classList.add('hidden');
-          state.pages.nodes.search = '';
+        nodesSearch.addEventListener('input', (e) => {
+          state.pages.nodes.search = e.target.value;
+          nodesClear.classList.toggle('hidden', !e.target.value);
           state.pages.nodes.pagination.page = 1;
           applyNodesAndRender();
         });
+        nodesClear.addEventListener('click', () => {
+          nodesSearch.value = '';
+          state.pages.nodes.search = '';
+          nodesClear.classList.add('hidden');
+          state.pages.nodes.pagination.page = 1;
+          applyNodesAndRender();
+          nodesSearch.focus();
+        });
 
-        [['nodesFilterRegion', 'Region'], ['nodesFilterDeviceType', 'Device_Type'], ['nodesFilterManagedBy', 'ManagedBy'], ['nodesFilterSite', 'Site']].forEach(([id, field]) => {
+        [['nodesFilterSite', 'Site'], ['nodesFilterDeviceType', 'Device_Type']].forEach(([id, field]) => {
           document.getElementById(id).addEventListener('change', e => {
             state.pages.nodes.filters[field] = e.target.value;
             state.pages.nodes.pagination.page = 1;
@@ -2398,52 +2316,47 @@
           nodesSearch.value = '';
           nodesClear.classList.add('hidden');
           Object.keys(state.pages.nodes.filters).forEach(k => (state.pages.nodes.filters[k] = ''));
-          ['nodesFilterRegion', 'nodesFilterDeviceType', 'nodesFilterManagedBy', 'nodesFilterSite'].forEach(id => (document.getElementById(id).value = ''));
+          ['nodesFilterSite', 'nodesFilterDeviceType'].forEach(id => (document.getElementById(id).value = ''));
           state.pages.nodes.pagination.page = 1;
           applyNodesAndRender();
           showToast('SW Nodes filters reset', 'info');
         });
-        document.getElementById('nodesExportCsv').addEventListener('click', () => exportCsvForPage('nodes'));
+        document.getElementById('nodesExportCsv').addEventListener('click', () => exportFilteredCsv('nodes'));
 
-        document.getElementById('nodesPageSize').addEventListener('change', e => {
-          state.pages.nodes.pagination.pageSize = parseInt(e.target.value, 10);
+        // Nodes Pagination
+        document.getElementById('nodesPageSize').addEventListener('change', (e) => {
+          state.pages.nodes.pagination.pageSize = Number(e.target.value);
           state.pages.nodes.pagination.page = 1;
           renderNodesTable();
         });
         document.getElementById('nodesBtnFirst').addEventListener('click', () => { state.pages.nodes.pagination.page = 1; renderNodesTable(); });
-        document.getElementById('nodesBtnPrev').addEventListener('click', () => { if (state.pages.nodes.pagination.page > 1) { state.pages.nodes.pagination.page--; renderNodesTable(); } });
-        document.getElementById('nodesBtnNext').addEventListener('click', () => {
-          const max = Math.max(1, Math.ceil(state.pages.nodes.filtered.length / state.pages.nodes.pagination.pageSize));
-          if (state.pages.nodes.pagination.page < max) { state.pages.nodes.pagination.page++; renderNodesTable(); }
-        });
+        document.getElementById('nodesBtnPrev').addEventListener('click', () => { state.pages.nodes.pagination.page = Math.max(1, state.pages.nodes.pagination.page - 1); renderNodesTable(); });
+        document.getElementById('nodesBtnNext').addEventListener('click', () => { state.pages.nodes.pagination.page++; renderNodesTable(); });
         document.getElementById('nodesBtnLast').addEventListener('click', () => {
           state.pages.nodes.pagination.page = Math.max(1, Math.ceil(state.pages.nodes.filtered.length / state.pages.nodes.pagination.pageSize));
           renderNodesTable();
         });
 
-        // --- Switches Search, Filters, Pagination ---
-        let swTimer = null;
+        // Switch MAC & Serial Search & Filters
         const swSearch = document.getElementById('switchesSearch');
         const swClear = document.getElementById('switchesClearSearch');
-        swSearch.addEventListener('input', () => {
-          swClear.classList.toggle('hidden', !swSearch.value);
-          clearTimeout(swTimer);
-          swTimer = setTimeout(() => {
-            state.pages.switches.search = swSearch.value;
-            state.pages.switches.pagination.page = 1;
-            applySwitchesAndRender();
-          }, 150);
-        });
-        swClear.addEventListener('click', () => {
-          swSearch.value = '';
-          swClear.classList.add('hidden');
-          state.pages.switches.search = '';
+        swSearch.addEventListener('input', (e) => {
+          state.pages.switches.search = e.target.value;
+          swClear.classList.toggle('hidden', !e.target.value);
           state.pages.switches.pagination.page = 1;
           applySwitchesAndRender();
         });
+        swClear.addEventListener('click', () => {
+          swSearch.value = '';
+          state.pages.switches.search = '';
+          swClear.classList.add('hidden');
+          state.pages.switches.pagination.page = 1;
+          applySwitchesAndRender();
+          swSearch.focus();
+        });
 
-        [['switchesFilterSite', 'Site'], ['switchesFilterType', 'Switch_Router_Type'], ['switchesFilterRole', 'Role'], ['switchesFilterModel', 'Model']].forEach(([id, field]) => {
-          document.getElementById(id).addEventListener('change', e => {
+        [['switchesFilterSite', 'Site'], ['switchesFilterRole', 'Role'], ['switchesFilterModel', 'Model']].forEach(([id, field]) => {
+          document.getElementById(id).addEventListener('change', (e) => {
             state.pages.switches.filters[field] = e.target.value;
             state.pages.switches.pagination.page = 1;
             applySwitchesAndRender();
@@ -2455,48 +2368,29 @@
           swSearch.value = '';
           swClear.classList.add('hidden');
           Object.keys(state.pages.switches.filters).forEach(k => (state.pages.switches.filters[k] = ''));
-          ['switchesFilterSite', 'switchesFilterType', 'switchesFilterRole', 'switchesFilterModel'].forEach(id => (document.getElementById(id).value = ''));
+          ['switchesFilterSite', 'switchesFilterRole', 'switchesFilterModel'].forEach(id => (document.getElementById(id).value = ''));
           state.pages.switches.pagination.page = 1;
           applySwitchesAndRender();
           showToast('Switch MAC & Serial filters reset', 'info');
         });
-        document.getElementById('switchesExportCsv').addEventListener('click', () => exportCsvForPage('switches'));
+        document.getElementById('switchesExportCsv').addEventListener('click', () => exportFilteredCsv('switches'));
 
-        document.getElementById('switchesPageSize').addEventListener('change', e => {
-          state.pages.switches.pagination.pageSize = parseInt(e.target.value, 10);
+        // Switches Pagination
+        document.getElementById('switchesPageSize').addEventListener('change', (e) => {
+          state.pages.switches.pagination.pageSize = Number(e.target.value);
           state.pages.switches.pagination.page = 1;
           renderSwitchesTable();
         });
         document.getElementById('switchesBtnFirst').addEventListener('click', () => { state.pages.switches.pagination.page = 1; renderSwitchesTable(); });
-        document.getElementById('switchesBtnPrev').addEventListener('click', () => { if (state.pages.switches.pagination.page > 1) { state.pages.switches.pagination.page--; renderSwitchesTable(); } });
-        document.getElementById('switchesBtnNext').addEventListener('click', () => {
-          const max = Math.max(1, Math.ceil(state.pages.switches.filtered.length / state.pages.switches.pagination.pageSize));
-          if (state.pages.switches.pagination.page < max) { state.pages.switches.pagination.page++; renderSwitchesTable(); }
-        });
+        document.getElementById('switchesBtnPrev').addEventListener('click', () => { state.pages.switches.pagination.page = Math.max(1, state.pages.switches.pagination.page - 1); renderSwitchesTable(); });
+        document.getElementById('switchesBtnNext').addEventListener('click', () => { state.pages.switches.pagination.page++; renderSwitchesTable(); });
         document.getElementById('switchesBtnLast').addEventListener('click', () => {
           state.pages.switches.pagination.page = Math.max(1, Math.ceil(state.pages.switches.filtered.length / state.pages.switches.pagination.pageSize));
           renderSwitchesTable();
         });
 
-        // Sortable Headers (both tables)
-        document.querySelectorAll('th.sortable').forEach(th => {
-          th.addEventListener('click', () => {
-            const pageKey = th.getAttribute('data-page');
-            const col = th.getAttribute('data-sort');
-            const sort = state.pages[pageKey].sort;
-            if (sort.column === col) {
-              sort.direction = sort.direction === 'asc' ? 'desc' : 'asc';
-            } else {
-              sort.column = col;
-              sort.direction = 'asc';
-            }
-            if (pageKey === 'nodes') applyNodesAndRender();
-            else applySwitchesAndRender();
-          });
-        });
-
-        // Escape key closes modals/drawers
-        document.addEventListener('keydown', e => {
+        // Escape key closes modals/drawer
+        document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closePasswordModal();
             closeUploadModal();
@@ -2506,51 +2400,47 @@
         });
       }
 
+      // =========================================================================
+      // 14. INITIALIZATION
+      // =========================================================================
       async function init() {
-        const savedTheme = localStorage.getItem('noc_explorer_theme');
+        // Restore theme preference
+        const savedTheme = localStorage.getItem('noc_theme');
         if (savedTheme === 'light') document.documentElement.classList.remove('dark');
         else document.documentElement.classList.add('dark');
 
-        lucide.createIcons();
+        // Load starter defaults first
+        state.pages.nodes.rows = DEFAULT_NODES_DATA.slice();
+        state.pages.switches.rows = DEFAULT_SWITCHES_DATA.slice();
+
+        // Restore persisted local databases if available
+        for (const pageKey of ['nodes', 'switches']) {
+          const saved = await loadPageStorage(pageKey);
+          if (saved && Array.isArray(saved.history) && saved.history.length > 0) {
+            const p = state.pages[pageKey];
+            p.history = saved.history.slice(0, MAX_HISTORY_SLOTS);
+            const active = p.history.find(h => h.id === saved.activeId) || p.history[0];
+            if (active && Array.isArray(active.rows)) {
+              p.rows = active.rows;
+              p.extraColumns = active.extraColumns || [];
+              p.activeId = active.id;
+              p.activeMeta = {
+                fileName: active.fileName,
+                uploadedAt: active.uploadedAt,
+                isStarter: false,
+                source: 'local'
+              };
+            }
+          }
+        }
+
         bindEvents();
-        await Storage.init();
-
-        // Hydrate Page 1: SW Nodes
-        const savedNodes = await Storage.loadPage('nodes');
-        if (savedNodes?.history?.length > 0) {
-          state.pages.nodes.history = savedNodes.history.slice(0, MAX_HISTORY_SLOTS);
-          const active = state.pages.nodes.history.find(h => h.id === savedNodes.activeId) || state.pages.nodes.history[0];
-          syncDatasetToPage('nodes', active, false);
-        } else {
-          syncDatasetToPage('nodes', {
-            id: null,
-            fileName: 'Starter Sample (Report_SW_Nodes.xlsx)',
-            uploadedAt: null,
-            extraColumns: [],
-            rows: STARTER_NODES
-          }, true);
-        }
-
-        // Hydrate Page 2: Switch MAC & Serial
-        const savedSwitches = await Storage.loadPage('switches');
-        if (savedSwitches?.history?.length > 0) {
-          state.pages.switches.history = savedSwitches.history.slice(0, MAX_HISTORY_SLOTS);
-          const active = state.pages.switches.history.find(h => h.id === savedSwitches.activeId) || state.pages.switches.history[0];
-          syncDatasetToPage('switches', active, false, 'local');
-        } else {
-          syncDatasetToPage('switches', {
-            id: null,
-            fileName: 'Starter Sample (Report_Switches_Mac_Address.xlsx)',
-            uploadedAt: null,
-            extraColumns: [],
-            rows: STARTER_SWITCHES
-          }, true, 'demo');
-        }
-
         switchPage('nodes');
+        refreshAllPages();
+        lucide.createIcons();
 
-        // Auto-sync from GitHub /data folder on load (overrides starter/local when hosted)
-        await syncFromGithubData(true);
+        // Auto-sync from GitHub /data if served over HTTP/HTTPS
+        syncFromGithubData(true);
       }
 
       window.addEventListener('DOMContentLoaded', init);
